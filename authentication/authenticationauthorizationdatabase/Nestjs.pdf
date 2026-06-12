@@ -1,0 +1,1916 @@
+--Nest js --
+its opinionated,well-structured architecture,Typescript support,scalability and 
+a strong community Nest makes use of robust HTTP Server frameworks like Express
+OOP (Object Oriented Programming), FP(Functional Programming), and FRP(Functional Reactive Programming)
+isme HTTP server bna skte hai express ke upr ye lgta hai 
+isme koi bhi framework inject krskte hai bydefsult express provide krta hai
+
+$npm i -g @nestjs/cli
+
+Fundamentals in Nest.js
+
+controllers & Routing   |     Database                   |  CACHING
+providers               |   MongoDB And Mongoose         |  Application level caching
+Modules                 |    TypeORM                     |   Endpoints Cashing
+Guards                                                   |   Redis Store Integration
+Pipes                   |  AUTH
+Middewars               |  Cookies and Session           |  FILES
+Interceptors            |  Passportjs Integration
+Exception filters       |  RBAC
+Congiguration           |  CBA
+
+Useful Packages
+HTTP Module -Axios
+cors
+Compress
+Helmet
+CSRF And Rate Limiter
+
+Logging And Documentation
+Application Logger
+Morgan
+Winstan
+URL Versioning
+Media Type Versioning
+OpenAPI Swagger
+
+
+TASK Sheduling
+Crons
+Events 
+Queues
+
+MVC
+Template engines IntegrationHandlebars,PUG,EJS
+
+SSE- SERVER SENT Events
+WEB SOCKETS
+CQRS
+
+MICROSERVICES
+Nestjs MICROSERVICES Apps
+Redis Transport Integration
+Kafka Transport Integration
+
+HYBRID Apps
+
+
+
+/folder bnega isse
+$nest new lesson1
+
+$npm run start
+
+$nest g module users
+ek folder bnega jisme users.module name ka file bnega
+
+$nest g controller users
+isse users me controler file bnegi
+
+$nest g service users
+
+to iske bd file ese dhikegi
+import {Module} from "@nestjs/common";
+import {UsersController} from './users.controller';
+import {UsersService} from "./users.service";
+
+@Module({
+    controllers:[UsersController],
+    providers:[UsersService]
+})
+export class UsersModule {}
+
+$nest g controller users
+
+users.controllers.ts
+import {Controller} from '@nestjs/common';
+
+@Controller('users')
+export class UsersController{
+
+    /*
+    GET /users
+    GET /users/:id
+    POST /users
+    PATCH /users/:id
+    DELETE /users/:id
+
+
+    */
+
+     @Get() 
+     findAll(){
+        return []
+     }
+
+    @Get(':id') //GET//users/:id
+    findOne(@Param('id') id:string){
+        return {id}
+    }
+
+    @Get('interns')//GET/users/interns
+    findALLInterns(){
+        return []
+    }
+
+    @Post() //Post/users
+    create(@Body() user:{}){
+        return user
+    }
+
+    @Patch(':id') //PATCH /users/:id
+    update(@Param('id') id: string, @Body() userUpdate:{}){
+        return {id, ...userUpdate}
+    }
+
+      @Delete(':id') //DELETE / users/:id
+      findOne(@Param('id') id:string){
+        return {id}
+      } 
+    
+
+}
+
+
+
+$ nest g service  users
+
+users.service.ts
+ 
+ import {Injectable} from '@nestjs/common';
+
+ @Injectable()
+ export class UsersService{
+    private users = [
+        {
+            "id" :1,
+            "name":,
+            "role"
+        }
+    ]
+ }
+
+CLient server architecture
+     
+         Request                      /wallet
+client ----------> Middlewars  controller    Request Handler     ---------->   SERVICE
+                    Guard                  /Profile
+                 Interceptor               Request Handler
+                      Pipe                 /premium
+                   Global scope              Request Handler
+
+                   -------------Exception filter ----------
+                   ---------------this is Application Context--------------
+
+                Scopes
+        Global 
+        Module
+        Controller
+        Request Handler / Route 
+
+   ye 4 scope me se client ki request ati hai  
+   Middlewars request ke time chlta hai 
+   Gurad  kis request ko fulfill krna hai y nhi
+   Interceptor ye response and request ke time chlta hai   
+   Pipe agar data or request ko transform krna hoga   
+
+   in sbko upr se koi bhi scope me lga do 
+
+   agar khi bhi glti hoti hai usko Exception Filter handle krega
+
+Application structured
+
+Install and setup
+
+ nest new <Project-name>
+
+ app controller.ts
+ app.module.ts
+ app.service.ts
+ main.ts
+
+ npm start 
+
+ npm run start:dev
+
+ npm run build
+
+ agar fastify chaiye to main.ts me dalna pdega
+
+ Routing and controller
+
+ jb bhi server wse request ati hai to vo hum isse handle krte hai 
+
+ users.controllers.ts 
+ usercontroller class 
+import {Controller,Get,Request} from "@nestjs/common"
+
+/users wale route k liy chlega
+@Controller('/users')
+export  class UsersController{
+
+
+    @Get("/profile")
+      getProfile(){
+         return "Hello ";
+      };
+
+      isko promise ke jese bnake bhi use krskte hai 
+
+
+ }
+
+Multiple controller bhi hoskte hai 
+
+import {Controller,Post,Req,HttpCode,HttpStatus,Redirect,Res,Header} from "@nestjs/common"
+
+/users wale route k liy chlega
+@Controller('/users')
+export  class UsersController{
+    @Post("/profile")
+    @Redirect('/user/account')
+    @HttpCode(200)
+    @Header()//bhi set krskte hai
+      getProfile(@Req() req:Request, @Res({passthrough=true}) res:Response){
+         res.json({
+            hello:'d'
+         })
+         return{
+            hello:'world'
+         }
+      };
+
+      isko promise ke jese bnake bhi use krskte hai 
+
+
+       @Get('/account')
+       redirectRoute(){
+        return 'working account';
+       }
+
+ }
+
+ Agar @Res lga h to nest js response nhi bejegi iske liy apko hi bejhna 
+ pdega to res.json use kia
+Agar passthrough kra to nest js smbhal legi or fir ap return ka use krenge
+
+
+Route paramete query or request header 
+
+/users/videos/:id 
+route ke path pe jo paremeter hai usko kese access krna hai 
+
+import {COntroller,Get,Param} from "@nestjs/common";
+
+@Controller('/users')
+export class UserController{
+    @Get('/videos/:id')
+    //multiple bhi use krskte hai
+    @Get('/videos/:id/:name')
+    getVideos(@Params() param:number){
+        console.log(params);
+        return 'Success';
+    }
+}
+
+
+query paramter
+import {Controller,Get,Param,Query,Headers} from "@nestjs/common";
+interface QueryParams{
+    id:number;
+    name:string
+}
+
+@Controller('/users')
+export class UserController{
+    @Get('/videos')
+    //multiple bhi use krskte hai
+    @Get('/videos/:id/:name')
+    getVideos(@Query('name') query:string){
+        console.log(query.age,query.name);
+        return 'Success';
+    }
+    
+}
+
+Body | Data Submission | JSON & Urlencoded | DTO - Data Transfer Object
+ese body k sath khel skte hai
+
+interface VideoDTO{
+    name:string;
+    tag:string;
+}
+
+@Controller('/users')
+export class UserController{
+    @Post('/video')
+    addVideo(@Body('name') requestData: VideoDTO){
+        console.log(requestData.name)
+        return {success:true}
+    }
+}
+
+ek users nam ka controller bnaynge 
+src>users.controllers.ts
+
+user ko add krna hai 
+
+import {Controller,Post} from '@nestjs/common';
+import DTO;
+
+const USERS = [];
+@Controller('/users')
+export class UserController{
+
+    @Post()
+    addUser(@Body() createUserDto:CreateUserDto){
+        USERS.push(createUserDto);
+        return 'User added';
+    }
+
+    @Get()
+    getUsers(){
+        return USERS;
+    }
+
+    @Get(":id")
+    getUser(@Param(":id") id:number){
+        return USERS.find(user => user.id === +id);
+    }
+
+    @Put(':id')
+    updateUser(@Param('id')id:number,@Body() updateUserDTD:CreateUserDTO){
+        return USERS.find((user) => +user.id === +id);
+    }
+
+    @Delete(':id')
+    deleteUser(@Param('id') id:number){
+        USERS = USERS.filter((user) => +user.id !== +id);
+    }
+}
+
+>DTO folder > create-user-dto.ts
+
+export class CreateUserDto{
+    name:string;
+    age:number;
+    id:number;
+}
+export ----
+
+app.module.ts is file me hum phle controller ko rejister krwaynge
+
+import {Module} from '@nestjs/common';
+import {UserController} from './users.controller';
+
+@MOdule({
+    controllers:[UserController],
+})
+export class AppModule {}
+
+SUB-Domain ROuting | Host and IP Details
+
+import {Controller,Get,HostParam,Ip} from '@nestjs/common';
+@Controller({path:'/users'})
+export class UsersController{
+    @Get()
+    getUsers(@Ip() ip:string){
+        console.log(ip);
+        return 'Hello';
+    }
+}
+
+Dependency Injection
+Alag alg class hoti hai jb ek class ko dusre ki jrurat hai 
+to vo dependency use krti hai Ioc container me dpendency ke instances 
+bnaye jate hai vo providers provide krte hai 
+isko IOC Approch krte hai 
+
+Provider Type
+Class Based 
+Use case Services
+
+Non class Based
+value
+Number,Boolean,String,Object,Array,Functional
+Use case Configs,Database name,
+
+Factrory
+
+Factory Functional
+Async Factory Function 
+
+Use Case Dynamic or conditional values,class,instance
+
+
+Injection Type
+Constructor Injection
+Property Injection
+
+
+Class as a dependecny
+src>users.store.ts
+
+src>users.store.ts
+//user store honge isme
+
+interface User{
+    name:string;
+    age:number;
+    id:number;
+}
+//injectable se as a dependecy use kr skte hai dusri class me 
+isliy ye decorater use kia iska instance bnane ke liy is 
+class ko register krna pdega module me app.module.ts
+
+@Injectable()
+
+class UserStrore{
+     private store = new Map<number,User>();
+     addUser(user:User){
+        this.store.set(user.id,user);
+     }
+
+     getUser(id:number){
+        return this.store.get(id);
+
+     }
+
+     getUsers(){
+        return Array.from(this.store).map((...,user)=> user)
+     }
+
+     updateUser(id:number,user:User){
+        this.store.set(id,user);
+     }
+
+     deleteUser(id:number){
+        this.store.delete(id);
+     }
+}
+
+app.module.ts
+
+import {}
+@Module({
+    controllers:[UserController],
+    //class ka intence bnake rkha hai
+    providers:[{UsersStore}]
+    //another way 
+    providers:[{provide:'Store',useClass: UsersStore}]
+    //Injection token Store Provider instance UsersStore
+})
+export class AppModule{}
+
+users.controllers.ts
+import {Controller,Get,Optional} from '@nestjs/common';
+import {UsersStore} from './users.store';
+
+@Controller()
+//upr class ko isme use krne ke liy humne constructore me token 
+ko rejister krway hai ye check kregi ki provider me koi token hai iska 
+instance ioc container se mngegi provider me mention hona jrurui hai 
+to hi instace bnega
+
+export class UsersController{
+    constructor(store:UserStore){}
+    //another way
+    constructor(@Inject(UserStore) privste store:any){
+        console.log(this.store)
+       }
+         //another way
+     constructor(@Inject('STORE') privste store:UsersStore){
+        console.log(this.store)
+       }     
+}
+
+agar provider me instance change krenge to vo dusri class ayegi 
+
+
+Value as a provider
+
+app.module.ts
+
+import {Module} from '@nestjs/common';
+import {UserController} from './users.controller';
+@Module({
+    controllers:[UsersController],
+    providers:[{provide:'DATABASE_NAME',useValue:'MOON_KNIGHT'}]
+})
+export class AppModule{}
+
+users.controller.ts
+import {Controller,Inject} from '@nestjs/common';
+@Controller('/users')
+export class UsersController{
+    constructor(@Inject('DATABASE_NAME') private dbname:string){
+        //private likhna jruri hai agar propert inject hogi to 
+        ese likhna pdega 
+        array,object sb dal skter hai 
+    }
+}
+
+factory provider
+
+
+Injection dependency scope
+kb ek hi instsnce bnta hai 
+kb multiple instance bnte hai 
+
+phla scope Default Scopes
+ek hi instance milta hai 
+
+import {Module} from '@nestjs/common';
+import {UserController} from './users.controller';
+@Module({
+    controllers:[UsersController],
+    providers:[UsersStore],
+
+    
+})
+export class AppModule{}
+
+request scope hr request pe nya instsnce bnega
+
+import {Module} from '@nestjs/common';
+import {UserController} from './users.controller';
+@Module({
+    controllers:[UsersController],
+    providers:[UsersStore],
+   @Get()
+   getUsers(){
+     return 'Route called'
+   }
+    
+})
+export class AppModule{}
+users.store.ts
+interface User{
+    {scope:Scope.request}
+}
+@Injectable({scope:Scope.REQUEST})
+export class UserStore{
+
+}
+
+Transient scope
+jitni bar dependecy use me aygi utne bar instance bnega
+
+Service layer imp hai bussiness logic db things
+
+example 
+
+users.controller.ts
+
+import {CreateUserDTO} from './dto'
+@Controller('/users')
+export class UserController{
+
+  constructor(private userService:UserService){}
+
+    @Post()
+    createUser(@Body() createUserDto:CreateUserDto){
+        this.userService.addUser(createUserDto);
+        return {message:'USER ADDED'};
+    }
+
+    @Get()
+    findAllUsers(){
+        return this.userService.getUsers();
+    }
+
+    @Get(':id')
+    findUser(@Param('id') id:number){
+        return this.userService.getUser(+id);
+    }
+
+    @Put(':id')
+    updateUser(@Param('id') id:number,@Body() updateUserDto:CreateUserDTO){
+        this.userService.updateUser(+id,updateUserDto);
+        return {message:'USER UPDATED'}
+    }
+
+    @Delete(':id')
+    deleteUser(@Param('id') id:number){
+        this.userService.deleteUser(+id);
+        return {message:'USER DELETED'};
+    }
+}
+
+
+users.service.ts
+
+
+interface User{
+    name:
+    age:
+    id:
+}
+
+@Injectable()
+export class UsersService {
+
+    private store = new Map<number,User>();
+
+    addUser(user:User){
+        this.store.set(user.id,user)
+    }
+
+    getUser(id:number)
+    {
+        return this.store.get(id);
+    }
+
+    getUsers(){
+        return Array.from(this.store).map((..,user)=>user)
+    }
+
+    updateUser(id:number,user:User){
+        this.store.set(id,user);
+    }
+
+    deleteUser(id:number){
+        this.store.delete(id)
+    }
+}
+
+
+//Modules Concepts
+4 module 
+1 Feature Module 
+2 Global Module 
+
+
+Feature Module  specific features k liy bnate hai jese koi user uska hi 
+controller etch
+
+Users folder
+Controller folder
+dto folder 
+interfaces
+Services
+
+users>users.modules.ts
+
+@Module({
+    imports:[],
+    controllers:[UserController,AccountController]
+    providers:[UserService],
+    exports:[UsersService],
+})
+class UserModule{}
+
+app.module.ts
+@Module({
+    imports:[UsersModule, JobModule, EmployersModule]
+})
+export class AppModule {}
+
+Shared * Modules 
+agar user module ko import krna ho job module me tb jobmodule ke imports 
+me import hoti hai 
+
+2 Global Module 
+jisko khi bhi import krskte hai 
+
+users>users.modules.ts
+
+@Global
+@Module({
+    imports:[],
+    controllers:[UserController,AccountController]
+    providers:[UserService],
+    exports:[UsersService],
+})
+class UserModule{}
+
+-------------------------------------------------------
+
+jobs folder
+
+constants
+controllers
+
+ab jobs folder ke ander jobs-application folder hai 
+jobs-application.module.ts
+
+import {Module} from "@nestjs/common";
+import {JobsApplicationsService} from './jobs-applications.service';
+
+@Module({
+    providers:[JobsApplicationsService],
+    exports:[JobService,JobsAppliocationService],
+})
+export class JobsApplicationModule {}
+
+JobsApplicationModule -> jobsModule 
+
+app module me rejister krne k jrurt nhi hoti kyli y isme likha hia 
+
+//Dynamic Modules 
+agar module ko dynamic configure krna chah rhe ho 
+
+cach-store.module.ts
+isme module register krna hai dynamic 
+export class CacheStoreModule{
+    static register(options:StoreOptions): DynamicModule{
+
+        return {
+           module: CacheStoreModule,providers:[]
+        }
+    }
+}
+
+Router Module 
+
+controllers
+jobs-application.controller
+jobs-interview.controller
+jobs-controller.ts
+
+
+app-modules.ts
+import {JobsModule} from './jobs/jobs.module';
+
+const ROUTES = [{path:'jobs',module:JobsModule},
+{path:"admin",module:AdminModule,
+children:[{path:'offices',module:AdminOfficeModule}]
+}]
+
+@Module({
+    imports:[
+        JobsModule,AdminModule,RouterModule.register(ROUTES)
+        
+    ]
+})
+export class AppModule {}
+
+ADMINUSERSMODULE ADMINOFFICESMODULE
+           AdminModule
+           AppModule
+
+Pipes client ki trf se jo data ata hai usko kese apne hisab 
+se change krskte hai transformation and validation 
+built in pipes hote hai 
+
+@Controller("jobs")
+export class JobsController{
+    constructor(private readonly jobService:JobsService){}
+
+    @Get(":id")
+    findJobById(@Param("id") id:number){
+        console.log(typeof id);
+        return this.jobsService.findById(id)
+    }
+    //agar isko number me convert krna hai jha param me id extract krna ho
+     is pipe ka instance bnega or is param me jayga 
+    @Get(":id")
+    findJobById(@Param("id",ParseIntPipe) id:number){
+        console.log(typeof id);
+        return this.jobsService.findById(id)
+    }
+    //status code bhi chnage krskte hai 
+      @Get(":id")
+    findJobById(@Param("id",new ParseIntPipe({errorHttpsStatusCode:HttpStatus.NOT_ACCEPTABLE})) id:number){
+        console.log(typeof id);
+        return this.jobsService.findById(id)
+    }
+    
+    http://localhost:3000/jobs/salary/4?increment=150
+    @Put("salary/:id")
+    method level p bhi pipe k istmal hoskta hai parseintpipe 782 htake
+    agar value decimal me hogi to parseintpipe kam n krega tb parsefloatPipe use hoga,
+    parseBoolPipe for true/false
+    @UsePipes(ParseIntPipe)
+    incSalary(@Param("id",ParseIntPipe) id:number,@Query("increment",ParseIntPipe) inc:number){
+        console.log(typeof id);
+        return this.jobsService.incSalaryByJobId(id,inc)
+    }
+
+    //chaining of pipes
+    @Put("exp/:id")
+    setUpdateJobExp(
+        @Param("id",ParseInt)
+        @Body("exp",new DefaultValuePipe(1),ParseIntPipe) exp:number{
+            return this.jobService.setJobExp(id,exp)
+        }
+    )
+
+
+}
+
+Built in pipes 
+export enue JobType{
+    FULL_TIME =1,
+    PART_TIME
+}
+
+@Put("type/:id")
+toggleJobType(@Param("id",ParseIntPipe)id:number,@Body("type",ParseEnumPipe(JobType))){
+    return this.jobService.toggleJobType(id,type);
+}
+
+http://localhost:3000/jobs/salary/id =2,4
+npm i classValidator
+
+ese request ko handle krne k liy 
+@Get("search")
+findJobById(@Query{"id", new ParseArrayPipe({items:Number})} ids:number[]){
+    return this.jobsService.findByIds(ids)
+}
+routes and controller sb p lga skte hai 
+jese intejer wale bhut sare controller hai tb isko use krskte hai 
+
+
+custom pipes kese bnana hai
+
+import {ArgumentMetadata,Injectable,PipeTransform} from '@nestjs/common';
+@Injectable()
+//interface implemntation 
+class ParseDatePipe implements PipeTransform{
+    //y sb nest js se ata hai  
+    transform(value:string | number, metadata: ArgumentMetadata){
+        const data = this.convertTimestamp(value);
+        
+        if(!data || isNaN +date){
+            throw new BadRequestException("Invqalid date")
+        }
+        return date;
+    }
+    
+}
+//ye method hai timestam ko convert krne k liu
+private convertTimestamp(timestamp:string | number){
+    timestamp = +timestamp
+    const isSecond = !(timestamp > (Date.now() + 24 * 60 * 40 * 1000) / 1000);
+
+    return isSecond ? new Date(timestamp * 1000) : new Date(timestamp);
+}
+
+Ab use custome pipe ko use krn ahia 
+
+jobs.controller.ts
+import {Body,Controller,Param,ParseIntPipe,Post} from '@nestjs/common';
+import {JobService} from '../services/jobs.service';
+
+@Controller("jobs")
+export class JobsController{
+    constructor(private readonly jobservice:JobService){}
+
+    @Post(":id/interview")
+    createJob(@Param("id",ParseIntPipe) id:number, @Body("timestampe",ParsedatePipe) date:string){
+        console.log(date);
+        return this.jobService.sheduleJobInterview(id,date);
+    }
+
+
+}
+
+
+client side se jo data ara hai vo agar vo object hai usko validate krna k liy 
+Schema Based use krenge
+
+create-job-dto.ts
+
+export class CreateJobDTO{
+    companyName :string;
+    title :string;
+    email :string;
+    type? :JobType;
+    experince :number;
+    salary :number;
+    tags? :string[];
+    isActive? : boolean;
+}
+
+jobs.controler.ts
+
+import {Body,Controller,Post} from "@nestjs/common";
+import {CreateJobDTO} from "../create-job-dto";
+import {JobsService} from "../services/jobs.service";
+
+@Controller("jobs")
+export class JobsController{
+    constructor(private readonly jobService : JobService){}
+
+    @Post()
+    createJob(@Body() createJobDto: CreateJobDTO){
+        //jo object ara hai usko validate krne k liy joi package 
+        //dalnge schema jobs folder me schema bnana hai 
+
+        ab pipe ka use hoga
+        @UsePipes(new JoiValidationPipe(createJobSchema))
+        createJob(@Body() CreateJobDTO: CreateJobDTO) {
+            return this.jobService.createJob(createJob)
+        }
+        
+    }
+}
+
+jobs folder me schema bnana hai 
+datatype store krne k file
+
+import * as joi from "joi";
+export const createJobSchema = joi.object({
+    companyName :joi.string().required();
+     title :joi.string().required();
+      email :joi.string().email.required();
+       type :joi.string().required();
+        experince :joi.number().integer().required();
+         salary:joi.number().required();
+          tags :joi.array().items(joi.string()).min(0)
+           isActive :joi.boolean();
+})
+
+next step pipes bnana hai 
+import {PipeTransform,Injectable} from "@nestjs/common";
+import {ObjectSchema} from "joi";
+
+@Injectable()
+export class JoiValidationPipe implements PipeTransform{
+    constructor(private schema: ObjectSchema){
+
+    }
+
+    transform(value:Record<string,any>){
+        const error = this.schema.validate(value);
+
+        if(error){
+            console.log(error)
+            throw new BadRequestException("Validation failed")
+        }
+        return value;
+    }
+}
+
+dto or schema ka file alg alg file bna tha to transformation n hor atha 
+
+isliy hum decorater based validation krenge ab 2 package dalna pdenge
+
+job.controller.ts
+
+@Controller("jobs")
+
+export class JobsController{
+    constructor(private readonly jobsService:JobsService)
+    {
+
+    }
+   @Post()
+   createJo0b(@Body(ValidationPipe) createJobDto:CreateJobDTO){
+       return this.jobService.createJob(createJobDto)  
+   }
+
+   DTO full form data transform object
+
+}
+
+//AGAR YHI CHIJ ARRAY KE FORM ME ARI hogi to ese handle hoga
+@Controller("jobs")
+
+export class JobsController{
+    constructor(private readonly jobsService:JobsService)
+    {
+
+    }
+   @Post()0
+   createJob(@Body(new ParseArrayPipe({items:createJobDTO}),ValidationPipe) createJobDTO:CreateJobDTO[]){
+       return this.jobService.createJob(createJobDto)  
+   }
+
+   DTO full form data transform object
+
+}
+
+//Query parametes k liy validation ese krna hai 
+@Controller("jobs")
+
+export class JobsController{
+    constructor(private readonly jobsService:JobsService)
+    {
+
+    }
+   @Get("tags/:id")
+   findJobTags(@Query(ValidationPipe) query: Pagination){
+       return {success:true}
+   }
+
+   DTO full form data transform object
+
+}
+for the query paramete
+paginable.dto.ts
+
+import {IsNumberString,IsNotEmpty} from 'class-validator';
+
+export class Paginable{
+    @IsNumberString()
+    @IsNotEmpty()
+
+    page:number;
+
+    @IsNumberString()
+    @IsNotEmpty()
+    limit:number;
+}
+
+upr query validation iske liy likhi hai 
+http://localhost:3000/jobs/tags/limit = 4
+4 ko htaa ke xyz krdoge to fail hoga validation 
+
+
+create-job.dto.ts
+
+
+import {JobType} from './constants/jobs.constants';
+
+export class LocationDTO{
+    city: string;
+    country:string;
+}
+
+export class CreateJobDTO{
+    @IsString()
+    @IsNotEmpty()
+    companyName:string;
+
+    @IsString()
+    @IsNotEmpty()
+    title : string;
+
+    @IsEmail()
+    email : string;
+
+    @IsIn(Object.keys(JobType))
+    @IsOptional()
+    type?: JobType;
+    experince : number;
+
+    @IsNumber()
+    @IsNotEmpty()
+    salary : number;
+
+    @ArrayMinSize()
+    @IsString({each:true})
+    tags? : string[];
+
+    @IsBoolean()
+    @IsOptional()
+    isActive? : boolean;
+
+    @ValidateNested()
+    @IsObject()
+    @Type(() => LocationDTO)
+    location : LocationDTO;
+
+    //type convert krega fir nesting krega 
+}
+0
+
+
+ArgumentsHost & ExecutionContext | HTTP,Web Sockets and Microservices contexts|
+
+Application context me itne type k context bnte hai upr hum http p kam kre the
+
+Host            HTTP              MICRO-SERVICE          WEB-Sockets
+ContextType      http              rpc                    ws
+
+ArgumentsHost me kafi sari method hoti hai jis application context k kam h vese miljata hai 
+
+Host            HTTP              MICRO-SERVICE          WEB-Sockets
+ContextType      http              rpc                    ws
+
+getType()      switchToHttp()      switchToRpc()         switchToWs()
+             HttpArgumentsHost      RpcArgumentHost       WsArgumentsHost  getArgs()  getArgByIndex()
+
+
+
+ExecutionContext
+getClass()        getHandler()
+Controller ------ Request Handler
+
+
+HTTP                  WEB-SOCKETS             MICRO-SERVICE
+HttpArgumentsHost     WsArgumentsHost         RpcArgumentHost
+getRequest()          getData()               getData()
+getNext()             getClient()             getContext()
+
+
+Exception filters
+
+                       Global Exception Filter layer
+                        /                    \
+                       \/                    \/
+                     Recognized             Unrecognized
+                     HttpException          500 Internal Server Error
+
+jobs.controller.ts
+Agar bad request bjena ho client ko to http exception bejh skte hai 
+ye Recognized exception hogi 
+
+constructor(private readonly jobService:JobService){}
+@Get(":id")
+findJobById(@Param("id",ParseIntPipe) id:number){
+    if(id <= 0){
+        throw new HttpException("Invalid id", HttpStatus.BAD_REQUEST)
+    }
+    return {success: true,id};
+}
+
+Agar object bhi bejhnge to vhi hoga 
+
+-------------------------------------------------
+
+Custom Exception Filters Handle Custom Exception HttpException
+
+jobs.controler.ts 
+
+constructor(private readonly jobService:JobService){}
+@Get(":id")
+@UseFilters(IdExceptionFilter)
+findJobById(@Param("id",ParseIntPipe) id:number){
+    if(id <= 0){
+        throw new IdException();
+    }
+    return {success: true,id};
+}
+
+exception>id-exceptions.ts
+export class IdException etends Error{
+    constructore(message?:string){
+        super(message || "Invalid id")
+    }
+}
+
+
+id-exception-filters.ts
+
+import {ArgumentsHost,Catch} from "@nestjs/common";
+import {IdException} from "./id-exceptions";
+
+@Catch(IdException)
+export class IdExceptionFilter implemts ExceptionFilter{
+      catch(exception: IdException,host : ArgumentsHost){
+          const body = {
+            message : exception.message,
+            error:"Id error"
+          };
+
+          const ctx = host.switchToHttp();
+          const response = ctx.getResponse<Response>();
+
+          response.status(HttpStatus.BAD_REQUEST).json(body);
+      }
+}
+
+custom exception filter 
+
+http-exception.filters.ts
+
+//1171 line ye ek parent class hai jisse BAD_REQUEST y sb exception ate hai 
+
+@Catch(HttpException)
+export class HttpExceptionFilter implements ExceptionFilter{
+    catch(exception HttpException, host: ArgumentsHost)
+    {
+        const ctx = host.switchToHttp();
+        const response = ctx.getResponse<Response>();
+        const request = ctx.getRequest<Request>();
+        const status = exception.getStatus();
+        const msg = exception.message;
+
+         const bosy = {
+            statusCode:status;
+            timestamp:new Date().toISOString(),
+            message:msg,
+            path:request.url,
+         };
+         this.writeHttpLog(body);
+         response.status(status).json(body)
+
+    }
+      
+      private async writeHttpLog(data:Record<string,any>){
+        const LOGS_DIR = join(_dirname, `${Date.now()}-log.json`);
+
+        try{
+            await writeFile(LOGS_DIR,JSON.stringify(data));
+        }catch (err){
+            return;
+        }
+      }
+
+}
+
+
+exception filter jo hr type ka exception handle kte 
+@Catch()
+export class AppEceptionFilter implements ExceptionFilter{
+    //adpater host taki jo response jaye client ko vo kis pe depend n ho 
+    //y khud hi sb handle krega 
+
+    constructor(private httpAdapterHost: httpAdapterHost)
+    {
+
+    }
+    catch(exception:unknown,host:ArgumentsHost)
+    {
+        const ctx = host.switchToHttp();
+        let status = HttpStatus.INTERNAL_SERVER_ERROR;
+        let msg = "Internal Server Error";
+
+        if(exception instanceof HttpException)
+        {
+            status = exception.getStatus();
+            msg = exception.message;
+        }
+
+        const {httpAdapter} = this.httpAdapterHost;
+        const body = {
+            statusCode : status,
+            timestamp : new Date().toISOString(),
+            message: msg,
+        };
+
+        this.writeHttpLog(body);
+        //y apne hisab s bejh dega 
+        httpAdapter.reply(ctx.getResponse(),body,status);
+    }
+
+    private async writeHttpLog(data: Record<string,any>){
+
+    }
+}
+
+
+jobs.controler.ts 
+
+constructor(private readonly jobService:JobService){}
+@Get(":id")
+//custom exceeption
+@UseFilters(AppEceptionFilter)
+findJobById(@Param("id",ParseIntPipe) id:number){
+    if(id <= 0){
+        throw new IdException();
+    }
+    return {success: true,id};
+}
+
+//global use krna hai to jese humari puri apploication me 
+//y khi bhi exception smbhal ske vha pe globaly rejister kre 
+
+main.ts
+async function bootstrap(){
+    const app = await NestFactory.create(AppModule);
+    //ese global register hojyg ab isko controler se bi hta skte hai 
+    app.useGlobalFilters(new AppEceptionFilter(httpAdapterHost));
+    await app.listen(3000)
+}
+bootstrap();
+
+anothe way 
+app.module.ts me register krskte hai 
+import {JobModule} from './jobs/jobs.module';
+@Module({
+    imports:[JobsModule],
+    providers:[{provide:APP_FILER,useClass:AppExceptionFilter}]
+})
+
+export class AppModule{}
+
+Application lifecycle 
+
+Intializing phase 
+
+Bootstraping Strats
+onModuleInit
+After module Intializing,Module deps resolved
+
+UsersModule
+JobsModule 
+OfficeModule 
+
+onpplicationBootstrap 
+
+Start Listeners
+
+2 Phase 
+
+Application Running 
+
+UsersModule 
+
+
+3 Terminating 
+After termination signal received, Module destroyed
+
+beforeApplicationShutdown
+After all modules destroyrd
+
+Stop Listeners 
+
+onApplicationSHutdown
+After all connections close
+
+Process Exits 
+
+1 phase sikhte hai 
+1 phase me moduleinti hai jha bhi module initalize hoga ye vha ajyga
+jese job.module.ts ya controller m bhi 
+
+examole apko onmoduleinit k liy interface bnanae pdega
+
+meetings.module.ts
+@Module({
+    controllers:[JobsController],
+    providers:[JobsService],
+})
+export class jobsModule implements onModuleInit{
+    onModuleInit(){
+        console..og('jobs module init')
+    }
+}
+
+hum chahe to module init krek usko destroy bhi krskte hai
+ek hi file me jese ex moduleint krke usko video server se connections 
+establish kra then close krdia 
+onModuleInit(){
+    this.videoServer.establishConnection();
+    console.log("on module(Meetingd) init video server conn establishes")
+}
+onModuleDestroy(){
+     this.videoServer.closeConnection();
+    console.log("on module(Meetingd) init video server conn closed")
+}
+
+jb bhi application statrt ho y khud ko register kregi 
+
+onApplicationBootstrap();
+beforeApplicationShutdown()
+onApplicationSHutdown()
+
+Request Response Lifecycle 
+
+          
+          Request    
+Client ------------   Global       ---------   Global   -----------Global ------------------Global
+                      Module                  Controller           Controller             Controller
+                      Middleware               Req Handler         Req Handler            Req Handler
+                       Phase                   Guard Phase         Interceptor             Route Params
+                                                                    Phase                   Pipe 
+                                                                                           Phase
+
+                                   ye sb exception handler k through control hote hai 
+
+Response LifeCycle 
+
+Client  <-----------  Req Handler           Req Handler
+                      Controller             Controller
+                       Global                 Global 
+
+                       Interceptor          Exception 
+                       Phase                  Filter
+
+
+ Middleware 
+
+ ab hum ek middlewear banrhe hai jise pta krenge request kha se ari hai 
+
+ jobs>middlewear>
+ jobs.module.ts
+ @Module({
+    controllers:[JobsController,InterviewsController],
+    providers:[],
+ })
+ export class JobsModule{}
+
+ user-agent-middlewear.ts
+functional Middleware
+
+function userAgent(req:Request,res: Response,next:NextFunction){
+    const ua = req.headers["user-agent"];
+    req["ua"] = ua;
+    next();
+}
+
+Middleware ko lgane k liy kuch nhi hai usko hume implemnt krna pdta hai
+module k ander jese 
+jobs.module.ts 
+
+@Module({
+    controllers:[JobController,InterviewsController],
+    providers:[],
+})
+export class JobsModule implements NestModule{
+    configure(consumer:middlewearConsumer)
+    {
+        consumer.apply(userAgent).forRoutes("jobs")
+    }
+}
+
+
+jobs.controller.ts
+@Controller("jobs")
+export class JobsController{
+    @Get("refs")
+    findJobRefs(@Req() req:Request){
+        return {success:true,message:"jobs refs list"}
+    }
+      @Post("refs")
+    createJobRef(){
+        return {success:true,message:"jobs refs list"}
+    }
+      @Put("refs")
+    updateJobId(@Param("jobid")){
+        return {success:true,message:"jobs refs list"}
+    }
+}
+
+
+
+Class Middleware
+
+@Injectable
+export class UserAgentMiddlware implemnts NestMiddleware{
+    
+ use(req)
+
+    const ua = req.headers["user-agent"];
+    req["ua"] = ua;
+    next();
+
+
+
+}
+
+
+
+auth.middleware.ts
+//isme humne middlewaer khi bnake is module me lga di hai  line no 1453
+
+export class JibsModule implemnts NestModule{
+    configure(consumer : middlewearConsumer){
+        consumer.apply(AuthMiddleware,UserAgentMiddlware).forRoutes(JobsController);
+    }
+}
+
+Agar hr route pe chalna hoga to 
+isko AppModule me dalnge as a global 
+
+export class AppModule implements NestModule{
+    configure(consumer: middlewearConsumer){
+        consumer.apply(AuthMiddleware).forRoutes({path:"*",method:RequestMethod.ALL});
+
+
+    }
+}
+
+
+
+Interceptors ye Request and Response dono phase me chlta hai 
+
+
+jis bhi method me lgaynge uspe additional behaviour bhi attache krskte hai 
+
+jobs.controller.ts 
+
+@controller(jobs)
+
+export class JobsController{
+    constructor(
+        private readonly jobsService:JobsService,
+        private readonly recentSearchService : recentSearchService
+    ){}
+
+    @Get("search")
+    search(@Query("query") query:string){
+        return this.jobService.search(query || "")
+    }
+
+    @Get("recent-search")
+    public getRecentSearch(@Query("token") token:string){
+        return this.recentSearchService.find(token);
+    }
+}
+
+http://localhost:3000/jobs/search?query=ro 
+ye query jb bhi hit hogi to usme agar ro mila to jis jis me
+ro name k title hoga vo puri list return hogi 
+
+Interceptor http://localhost:3000/jobs/search?query=ro
+is ko bhi apne pas rkhega and isse jo list return hogi usko bhi apne pas rkhega
+
+
+ab hum interceptor bnaynge 
+
+recent-search-interceptor.ts
+
+@Injectable()
+export class RecentSearchInterceptor implements NestInterceptor{
+    intercept(context: ExecutionContext, next: CallHandler){
+      return  next.handle().pipe(tap((result) => {
+        tap((result) =>{
+            console.log(result)
+        })
+      }));
+    }
+}
+
+jobs.controller.ts 
+
+@Controller("jobs")
+@UseInterceptors(RecentSearchInterceptor)
+export class JobController{
+    constructor(
+        private readonly jobService: JobsService,
+        private readonly recentSearchService:recentSearchService
+    ){}
+
+    @Get("search")
+    @UseInterceptors(RecentSearchInterceptor)
+    search(@Query("query") query: string){
+        return this.jobService.search(query || "")
+    }
+}
+
+
+interceptor ko global bnana bnana hai ab 
+ek logeer interceptor ki koi request kitni der k liy ayi page pe client se 
+kya hua or kb chli gyi 
+
+logger.interceptor.js
+@injectable()
+export class LoggerInterceptors implements NestInterceptor{
+    intercept(context: ExecutionContext,next:CallHandler){
+        const ctx = context.switchToHttp();
+        const request = ctx.getRequest<Request>();
+        const response = ctx.getResponse<Response>();
+
+        const startTime = Date.now();
+        return next.handle().pipe(
+            tap(()=>{
+                const endTime = Date.now();
+                const restTime = endTime - startTime;
+
+                console.log(`${request.method} ${request.path} ${response.statuscode}ms`)
+            })
+        )
+    }
+}
+
+global kese add kre isse
+
+app.module.ts
+@Module({
+    imports:[jobModule],
+    providers:[{provide:APPP_INTERCEPTOR,useClass: LoggerInterceptor}]
+})
+export class AppModule{}
+
+
+configuration Env Variables 
+.env 
+isme key value pair me data ata hai ye ek secret file hai 
+isko source code file me nhi lihte hai 
+
+.env
+port = 3000
+isProd = false 
+APP_Name = MARVEL
+
+private credentiials 
+
+y sbhi variables set hote hai application me by using nestjs configuration
+
+app.module.ts
+import {Module} from "@nestjs/common";
+import {ConfigModule} from "@nestjs/config";
+
+@Module({
+    imports:[ConfigModule.forRoot()],
+    y environmwent varibal read krte hai
+})
+
+@Module({
+    imports:[ConfigModule.forRoot({
+        envFilePath:[".env",".dev.env"],
+    })],
+    y environmwent varibal read krte hai agar multiple .env file hai 
+    to is type se import hogi
+})
+
+export class AppModule{}
+
+jobs.service.ts 
+import {Injectable} from '@nestjs/common';
+@Injectable()
+export class JobService{
+    constructor(private readonly configService:configService){
+        this.configService.get('port');
+        //niche jo nested object hai vo bi acces hoskte hai
+        const supportEmail = this.configService.get<string>("APP_EMAIL.SUPPORT")
+        
+    }
+}
+
+
+Configuration | Config Files Based Configuration and Namespaces
+
+src>config
+
+app.config.ts 
+
+export const APP_CONFIG = () =>{
+    return {
+        APP_NAME : process.env["App_NAME"]
+        App_AUTH_KEY : process.env["A"]
+         APP_EMAIL:{
+            SUPPORT:proces.env["SUPPORT_EMAIL"]
+         }
+    }
+}
+
+isko function bnana pdega kyki app.module.ts me load krke jo array ka
+dbba hai usko function chaiye hote hai 
+
+
+app.module.ts 
+imports:[
+    jobsModule,
+    UsersModule,
+    ConfigModule.forRoot({
+        load:[],
+        cache:true,
+        expandVariables:true,
+        isGlobal:true,
+    })
+]
+export class AppModule{}
+
+databse.config.ts
+HOST : process.env["DATABSE_HOST"],
+
+job.service.ts
+const dbPort = this.configService.get("DATABSE.HOST");
+
+app.module.ts 
+imports:[
+    jobsModule,
+    UsersModule,
+    ConfigModule.forRoot({
+        load:[DATABSE_CONFIG],
+        cache:true,
+        expandVariables:true,
+        isGlobal:true,
+    })
+]
+export class AppModule{}
+
+app.module.ts 
+imports:[
+    jobsModule,
+    UsersModule,
+    ConfigModule.forRoot({
+        load:configuration,
+        cache:true,
+        expandVariables:true,
+        isGlobal:true,
+    })
+]
+export class AppModule{}
+
+
+HTTPS SERVER and Multiple Simultaneous server setup
+
+https based protocal p application ko serve krne k liy 
+iski jrurat pdti hai 
+
+hum local me hai to ssl generate krene k liy hume 
+certificate generate krna pdega \
+
+cert > certificate.pem 
+Key.pem 
+
+ye do file generate hoti hai 
+
+ab maint.ts me chlo 
+import {NestFactory} from "@nestjs/core";
+import {AppModule} from "./app.module";
+import {readFileSync} from "fs"; 
+import {resolve} from "path";
+
+async function bootstrap(){
+    const app = await NestFactory.create(AppModule,{
+        httpsOptions:{
+            key: readFileSync(resolve(__dirname, "../cert/key.pem")),
+            cert:readFileSync(resolve(__dirname, "../cert/certificate.pem"))
+        }
+    });
+
+    await app.listen(443)
+}
+bootstrap();
+
+
+
+Here’s a step-by-step guide to create a **REST API** with **database connection** in **NestJS**:
+
+---
+
+### **Step 1: Set Up a New NestJS Project**
+1. Create a new NestJS project:
+   ```bash
+   nest new my-rest-api
+   ```
+2. Navigate to the project directory:
+   ```bash
+   cd my-rest-api
+   ```
+3. Run the development server:
+   ```bash
+   npm run start:dev
+   ```
+
+---
+
+### **Step 2: Install Database Dependencies**
+Choose a database (e.g., MySQL, PostgreSQL, or MongoDB). Here’s how to install MySQL with TypeORM:
+```bash
+npm install @nestjs/typeorm typeorm mysql2
+```
+
+---
+
+### **Step 3: Configure Database Connection**
+1. Open `src/app.module.ts`.
+2. Import `TypeOrmModule` and configure it:
+   ```typescript
+   import { Module } from '@nestjs/common';
+   import { TypeOrmModule } from '@nestjs/typeorm';
+
+   @Module({
+     imports: [
+       TypeOrmModule.forRoot({
+         type: 'mysql', // Replace with your database type (e.g., 'postgres', 'mongodb')
+         host: 'localhost',
+         port: 3306, // Default MySQL port
+         username: 'root',
+         password: 'password', // Replace with your database password
+         database: 'test', // Replace with your database name
+         autoLoadEntities: true,
+         synchronize: true, // Auto-sync database schema (disable in production)
+       }),
+     ],
+   })
+   export class AppModule {}
+   ```
+
+---
+
+### **Step 4: Create an Entity**
+1. Generate a resource for the entity:
+   ```bash
+   nest generate resource users
+   ```
+   - Choose **REST API** and enable **CRUD** options when prompted.
+
+2. Open `src/users/entities/user.entity.ts` and define the entity:
+   ```typescript
+   import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
+
+   @Entity()
+   export class User {
+     @PrimaryGeneratedColumn()
+     id: number;
+
+     @Column()
+     name: string;
+
+     @Column()
+     email: string;
+
+     @Column()
+     password: string;
+   }
+   ```
+
+3. Register the entity in the `UsersModule`:
+   - Open `src/users/users.module.ts` and add the entity to the imports:
+     ```typescript
+     import { TypeOrmModule } from '@nestjs/typeorm';
+     import { User } from './entities/user.entity';
+
+     @Module({
+       imports: [TypeOrmModule.forFeature([User])],
+     })
+     export class UsersModule {}
+     ```
+
+---
+
+### **Step 5: Implement the Service**
+Open `src/users/users.service.ts` and update it to interact with the database:
+```typescript
+import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { User } from './entities/user.entity';
+
+@Injectable()
+export class UsersService {
+  constructor(
+    @InjectRepository(User)
+    private usersRepository: Repository<User>,
+  ) {}
+
+  findAll(): Promise<User[]> {
+    return this.usersRepository.find();
+  }
+
+  findOne(id: number): Promise<User> {
+    return this.usersRepository.findOneBy({ id });
+  }
+
+  create(user: Partial<User>): Promise<User> {
+    return this.usersRepository.save(user);
+  }
+
+  async remove(id: number): Promise<void> {
+    await this.usersRepository.delete(id);
+  }
+}
+```
+
+---
+
+### **Step 6: Implement the Controller**
+Open `src/users/users.controller.ts` and define the endpoints:
+```typescript
+import { Controller, Get, Post, Body, Param, Delete } from '@nestjs/common';
+import { UsersService } from './users.service';
+import { User } from './entities/user.entity';
+
+@Controller('users')
+export class UsersController {
+  constructor(private readonly usersService: UsersService) {}
+
+  @Get()
+  findAll(): Promise<User[]> {
+    return this.usersService.findAll();
+  }
+
+  @Get(':id')
+  findOne(@Param('id') id: string): Promise<User> {
+    return this.usersService.findOne(+id);
+  }
+
+  @Post()
+  create(@Body() user: Partial<User>): Promise<User> {
+    return this.usersService.create(user);
+  }
+
+  @Delete(':id')
+  remove(@Param('id') id: string): Promise<void> {
+    return this.usersService.remove(+id);
+  }
+}
+```
+
+---
+
+### **Step 7: Test the API**
+1. Run the development server:
+   ```bash
+   npm run start:dev
+   ```
+2. Use Postman, Insomnia, or curl to test the API:
+   - **GET** `/users` - Retrieve all users.
+   - **GET** `/users/:id` - Retrieve a specific user.
+   - **POST** `/users` - Create a user.
+     ```json
+     {
+       "name": "John Doe",
+       "email": "john@example.com",
+       "password": "securepassword"
+     }
+     ```
+   - **DELETE** `/users/:id` - Delete a user.
+
+---
+
+### **Step 8: Improve Security (Optional)**
+- Use validation with `class-validator`:
+  ```bash
+  npm install class-validator class-transformer
+  ```
+- Add DTOs for request validation.
+
+- Implement authentication with Passport.js:
+  ```bash
+  npm install @nestjs/passport passport passport-local
+  npm install @nestjs/jwt passport-jwt
+  ```
+
+---
+
+You now have a fully functional **REST API** with a database connection in NestJS. Let me know if you need help with further features!

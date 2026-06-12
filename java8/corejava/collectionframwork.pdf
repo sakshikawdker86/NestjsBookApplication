@@ -1,0 +1,121 @@
+Linked List 
+memory ke ander ek node hoga jisme data store hoga
+dusre me address of the node ap apke nodes ko khi bhi bna skte ho linkdlist me 
+ek node se dusre node pe jane k liy uska address se jaynge
+data and pointer manlo
+
+
+phla node head hai or last vala tail 
+
+Double Linked List
+
+
+         --      NODES  --
+previous address  DATA next address
+
+Circular Linked List 
+
+Single LinkedList ko circular bnana hai 
+jese phle ka address last me to ye usko point krega 
+
+
+Doubly Linklist 
+
+       --      NODES  --
+                   1                               2
+previous address  DATA next address  ->   previous address  DATA next address 
+
+phle ka adress dusre ko point krega tail ka uthake phle ko or phla bhi last ko bich wala phle ko 
+
+
+key operations 
+
+at the begning me node add hoga 
+at the end me hoga 
+
+Deletion 
+
+Traversal Moving through each node to display or process data
+Searcing Finding a node with a specific value 
+
+Advantages of linked lists
+Dynamic size grow and shrink dynamicaly unlike arrays fixed sizes
+Efficient Insertion Deletion 
+
+Disadvantage
+Memory Overhead Each node requires addtional memory for the pointer
+Nodes must be accesses sequentially making efficient compared to arrays 
+extra complex 
+
+
+How does Hashmap Internally work?
+HashMap<String,Integer>map = new HashMap<>();
+
+map.put("physics",34);
+
+16 bucket bnegi fir 0-15 tk 
+jese 12 element tk jata hai to expand hojata hai 
+hr bucket ki index value hai to hume kis bucket me jana hai bucket me 
+node hai vo linkdlist bnayga 
+Node Hash,Key,Value,next 
+bucket me nodes hai linkdlist manner me jb put fun call hoga 
+to hash calculate hoga 
+hashcode se hash function bnega 
+
+
+map.put("physics",34);
+iska hash calculate hoga
+put(k,v)
+{
+    hash= hashCode(k)
+    Index= hash&(n-1)
+}
+ex agar index 4 aya to bucket me 4 index me entery hogi
+4/2|physics|34|null
+hash|Key|Value
+
+map.put("chemistry",40)
+put(k,v)
+{
+    hash= hashCode(k)
+    Index= hash&(n-1)
+}
+
+agar index 9 aya to bucket me 9 index me entery hogi
+
+Hash Collision - jis key ka hash calculate hua hai agr uska hash calulate 
+hua fir collid hogi 
+
+map.put("math",45);
+agar vhi hash agya jese 9 index aya to equals operator perform hogaa 
+chemistry == physics key equal nhi hai to usko age jod dega node me uska address next me daldenge
+
+agar key,index sb match hogya to replace hoga
+or null hui to 0 index pe dalna pdega
+
+agar node ek se jada hogye to java 8 me hashmap replaces linked list with
+a binary tree when the number of elemnts in a bucket 
+reaches certain threshold 
+
+what data structure HashMap represntes
+Hash Table data structure
+key pta hoti hai to key value ke pair me data store hota hai 
+
+which data structure is used to implement HashMap in java
+Array and Linkedlist 
+Array - buckets 
+Linkedlist - Mapping 
+
+Is hashMap thread safe in java
+No,Hashmap is not thread safe 
+
+what will happen if you use Hashmap in multithreaded java 
+ek tv bhut sare chlne wale sbki alh alg chanel dekhna hai 
+when multiple threads access the hasmap then they can modify the data at sometime 
+
+how to remove a mapping while itreating over hasgmap 
+remove() of Itreator
+
+what is ConcurrentHashMap in java
+Map implementation which can be safely used in a concurrent and 
+multi-threaded java program 

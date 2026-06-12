@@ -1,0 +1,66 @@
+import { application } from "express";
+
+context api ;
+
+agar bhut sare component hai 
+or manlo component A ka b,c,d me dalna ho to hum prop drilling nhi krenge
+hum contect api ka use krenge ki jese A component hai 
+uski state chnage ki or us state pe component D depend kra hai 
+to vo D rerneder hoga componet d rerender hoga new value ke sath 
+
+apko apne components ko context ke ander wrap krna hota hai 
+
+example counter application
+sbse phle humne context bnaya fir uska provider taki app me jite childern h umko uski property 
+k acces mile 
+
+index.js
+<CounterProvider>
+    <App/>
+</CounterProvider>
+
+
+
+
+components>
+Counter.jsx
+import React from 'react';
+import ../context/Counter
+
+const COunter = () =>{
+    const counterContext = useContext(ConterContext);
+    return (
+        <div>
+           <h1>count 0</h1>
+        <button onClick= {() => counterContext.setCount(counterContext.count + 1)}></button>
+        </div>
+    )
+}
+
+application.jsx
+import {ConterContext} from "./context/Counter"
+function App(){
+    const counterState = useContext(ConterContext);
+    return (
+        <div>
+           <Counter/>
+           <Counter/>
+           <Counter/>
+           <Counter/>
+        
+        </div>
+    )
+}
+
+context F
+import { createContext } from "react";
+export const ConterContext = createContext(null);
+
+export const CounterProvider = (props)=>{
+    const [count,setCount] = useState(0);
+    return (
+        <ConterContext.Provider value = {{count}}>
+             {props.childern}
+        </ConterContext.Provider>
+    )
+}

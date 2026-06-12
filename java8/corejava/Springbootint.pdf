@@ -1,0 +1,1345 @@
+//1 what is SpringBoot
+//Spring Boot is a java framework that makes
+//it easire to create and run java application
+//it simplifies the configuration and setup, allowing developers to 
+//focus more on writing code for their applications.
+//ye spring framework ka module hai 
+//solve devlopers problems
+//Configurations 
+//Dependency management
+//Embedded Server 
+//sb mil jata hai 
+
+
+//Configuration solve
+//isme pom.xml file hogi isme  jb isme 
+/*
+<dependency>
+      spring-boot-starte-web 
+      ye dependency dalne se web k liy jitte bhi transcript dependency hogi vo
+      mil jygi autoconfigure hojygi 
+      isse json ki dependency 
+      tomcat ki dependecy sb ajygi spring-web ki and 
+      spring-mvc sbki ajygi servltet bhi autoconfigure hojyga
+</dependency>
+*/
+
+//2 Why Spring Boot over Spring?
+/*
+   Spring boot provides many advantages over normal 
+   spring framework
+   Easy-to-use - Remove boilerplate codes
+   Production Ready Applications - Metrix,Health Check and many 
+   features are designed for production ready
+   Rapid Development Opinionated approch and auto-configuration
+   Autoconfiguration 
+   Embedded Server provide tomat server by default
+   Provide dependecy
+*/
+
+/*
+    Working of spring boot
+    jb bhi main application run hogi sbse phle pom.xml 
+    file run hoti hai jisse pta chlega dependency kya hai fir run hoga
+
+    ex we have to create web application then we have to put 
+    spring-boot-starter-web dependency in pom.xml 
+    jb projext reload hoga to sb download hogi and configuure krdega like spring mvc
+*/
+
+//How Spring Boot Starts
+/*
+jb bhi project run hota hai to uska main class run hota hai
+main() metjod of main class
+The run() method of SpringApplication is called.
+This method starts the application by creating an 
+application context and initilizing it.
+Once th eapplication context is initialized,the run()
+method starts the applications embedded web server
+
+
+
+
+
+
+
+forex
+
+import...
+@SpringBootApplication
+//57 ye anotation hai isse agar koi package apn ne 
+bnaya hoga vo bean bnya hoga sbko scan krta hai
+
+@ComponentScan("beans.container")
+61 ye subpackage ko scan krta hai
+
+public class SpringBootWorkApplication{
+
+ public static void main(String[] args)
+ {
+     SpringApplication.run(SpringBootWorkApplication.class,args);
+     ye jo s.run class  hai isme run method call hota hai
+      ye start krta hai isme bhut 
+     saree beans  hoti hai or beans create krta hai
+    and execution context create krt hai or object b bnta hai 
+    dependency inject krdega
+
+
+ }
+
+}
+
+
+Top Srping Boot Annotaions
+
+@SpringBootApplication It combines three annotaions
+@Configuration,@EnableAutoConfiguration and @ComponentScan
+It is placed on the main class of the application
+
+@Component It is used to scan component of other package
+kisi bhi class ko as a component run krne k liy
+ uper line 80 isme jo () me line likhi hai usse context bna
+ ab context se component k help se uska bean bngea 
+
+ @Autowired : this annotaion inject dependency
+
+ @Service 
+
+ @RestController 
+
+@RequestMapping
+
+@Repository 
+
+
+java>beans container>Student
+@Component
+public class Student{
+ public Student(){
+    System.out.println("This is student creation")
+
+ }
+}
+
+
+public class SpringBootWorkApplication{
+
+      public static void main(String[] args)
+      {
+
+          ConfigureableApplicationContext context =
+          SpringApplication.run(Spring)
+
+          Student bean = context.getBean(Student.class);
+          System.out.println(bean)
+
+
+      }
+
+
+}
+
+
+*/
+
+/*
+
+What are the SpringBoot Startes
+and key dependecies 
+
+Starters are a collection of pre-configured dependencies that make it easier
+to develop particular kinds of application dependecies,version control,and configuration 
+
+spring-boot-starter-data-jpa :- hibernate ,core
+spring-boot-security :- enables authentication,authorization 
+
+. Web Development Starters
+- spring-boot-starter-web: Builds web applications with Spring MVC and Tomcat.
+- spring-boot-starter-webflux: Builds web applications with Spring WebFlux and Netty.
+
+2. Data Access Starters
+- spring-boot-starter-data-jpa: Enables JPA (Java Persistence API) with Hibernate.
+- spring-boot-starter-data-mongodb: Enables MongoDB data access.
+- spring-boot-starter-jdbc: Enables JDBC (Java Database Connectivity) data access.
+
+3. Security Starters
+- spring-boot-starter-security: Enables Spring Security for authentication and authorization.
+
+4. Messaging Starters
+- spring-boot-starter-messaging: Enables messaging with Spring Messaging.
+- spring-boot-starter-amqp: Enables AMQP (Advanced Message Queuing Protocol) messaging.
+
+5. Testing Starters
+- spring-boot-starter-test: Enables testing with Spring Boot Test.
+
+*/
+
+/*
+Spring-boot-starter-parent
+Spring Boot Starter Parent is a starter project provides
+the default configuration for spring-based application
+
+The dependency management features manages the versions of common dependencies
+Provide the default complier level as java 1.8 and UTF-8 source
+encoding
+
+Provides a default configuration for Maven plugins such as
+maven-surefire-plugin maven-jar-pugin and maven-failsafe-plugin
+
+Executes a repackage and configuring profile specific
+
+pom.xml file me sbse upr ye dependency lgi hoti hai
+
+
+*/
+
+/*
+Can we use Only Spring Boot Dependency feature and configure 
+maven plugin manually?
+
+Yes
+We don't inherit from the sping-boot-starter-parent pom.
+isko hta ke spring-boot-dependencies ko lgao fir mannulay kro
+
+
+*/
+
+/*
+what is thymeleaf
+
+java-based-server-side templating engine used 
+
+client request server(Spring boot) table fetch ki databse se usse dynamic page 
+thymeleaf se bnyge dynamichtml page jisme data table k form me html me client k pas 
+jata hai
+
+*/
+
+//IOC inversion of control
+/*
+     class Batter{
+     }
+     class Phone{
+
+     Battery battery = new Battery()
+     }
+
+     jese ek class dusre pr depand kri hai to hum mannuaky 
+     object create kre hai vo hum mannual nhi krenge usko 
+     hum ioc framwork se krwaynge
+
+     phone charger pr depend hai battery pr depend hai
+*/
+
+/*
+   Bean --- simple plain java object
+
+   Bean life cycle method
+   how object is born
+   how it behaves
+   how it dies
+
+   Spring bean life Cycle is maintained by IOC Container
+   Container gets started
+   Container creates the object of bean as per request
+   dependecies is created
+   dependecies is injected
+   destroyed when container closed
+
+   container bnega fir bean create hoga dependency create hogi
+   or fir inject krega jha lgeha then destroy
+
+   container bean instantiated dependencies injected
+   Custom inti()method =>Custom utility metjod => Custome destro() method
+
+
+
+*/
+/*
+Bean - simple plain java object
+
+Implementing Bean lifecycle using Anotations
+@PostConstruct The annotation is used on a method tha tneeds
+to be executed after dependency injection is done to perform any initialization
+
+@PreDestro : this preDestroy annotaion is used on a method as a
+callbaack notification to signal that the instance is in the process
+of being removed by the container
+
+
+implementation
+
+main>java>container>beans>Battery
+@Component
+public class Battery{
+      //constructor 
+    public Battery(){
+           System.out.println("Battery is created")
+    }
+    //lifecycle method ab bean ko pta chlna chaiye 
+    ki y methods chlana hai
+
+   @PostConstruct
+    public void init(){
+        System.out.println("intilizing battery")
+    }
+
+
+    @PreDestroy
+    public void destroy(){
+        System.out.println("destry battery")
+      
+    }
+    ..//intreface se bhi krskte hai 
+}
+
+//application start
+
+public class SpringBootWorkApplication{
+
+      public static void main(String[] args)
+      {
+
+          var container = SpringApplication.run(SpringBootWorkApplication)
+          Battery battery = container.getBean(Battery.class);
+          System.out.println(battery)
+
+
+      }
+
+
+}
+
+
+/*
+   What is Bean Factory ,have you used XMLBeanFactory
+
+   this is the rooot interface for accessing a spring bean container
+   instanties,configures,manages a number 
+
+
+   beanFactory / ApplicationContect
+   ApplicationContect iska child hai jo ise jada feature provide krta hai
+
+   Bean instantiation/wiring
+   Automatic BeanPostProcessor registrsion
+   Automatic BeanFactoryPostProcessor registration
+   Coneninet MessageSource acess(for i18n)
+   ApplicationEvent publication
+*/
+
+//Difference between the setter and constructor injection in Spring
+/*
+In constructor injection is important to remember the type and order
+of constructor parameters
+Constructor Injection is for Mandatory Dependencies and setter is for Optional
+
+
+ex 
+jese class hai upr usko constructor lg hi lg rha hai to iski dependency 
+dalna pdega
+
+setter ek optional hai ki bina battery k phon bnana h to bna lo
+
+
+
+
+*/
+
+
+/*
+What are the diffrent modules in spring
+Have 7 core modules
+THE CORE CONTAIINER MODULE
+APPLICATION CONTEXT MODULE
+AOP MODULE
+JDBC ABSTRACTION AND DAO MODULE
+ORM MODULE jpa
+WEB MODULE
+TEST
+*/
+
+/*
+diffrence between autowire and inject
+suppose phone ko chaiye network to automatic dependency 
+inject krega
+
+Network 
+@Component
+public class Network{
+    public Network(){
+        System.out.println("Network is created: using ")
+    }
+
+}
+
+Phone
+@Component
+public class Phone{
+     @Autowired
+     public Network network;
+
+}
+
+the @inject annotation also serves the same purpose
+as @Autowired
+the main diffrence between them is that @Inject is a standard hr jhg chlega
+annotation for dependency injection and @Autowired is spring specific
+
+*/
+
+/*
+     Diffrence between @Bean and @Component annotation in Spring
+    
+    @Component koi class component bnke bean bne uska
+
+    agar ap chahte ho vo class ko me btau ki kese banan h tb 
+    @Bean annotation 
+    returns an object that spring should register as bean
+    in application context. 
+
+    example
+
+
+
+    Network class => MyConfigurations
+
+    me chahti hu iska construction logic me khud likhu
+
+    @Configuration
+    public class MyConfigurations{
+    @Bean
+           public Network network(){
+           //apna logic 
+           return 
+
+           }
+    }
+
+*/
+
+Q20 What is autowiring in spring?
+What are the autowiring modes?
+
+Injectiog the beans automatically 
+jese phone ko netwoek chaiye to vo autowire hota hai ye
+humne dekh lia but kese hoga
+
+no-this is the default mode,it means autowring is not enabled
+byName - injects the beans based on the property name.it uses setter method
+byType - injects the bean basded on the property type.it uses setter method.
+constructor
+
+q21 What are the diffrenct bean scopes in spring?
+1 Singleton the bean instance will be only once and
+same instance will be returend in the IOC container . It is the default scope.
+jb container chlega to apke bean ka ek hi object bnyga
+vo hi  object dete jyga
+
+2 Prototype jb bhi bulaoge tb nya bean milega
+the bean instance will be created each time when requested
+
+3 Request The bean instance will be create per HTTP request
+
+4 Session The bean instance will be created per HTTP Session
+
+5 Globbalsession 
+
+Spring Boot Connection Pool
+bar bar nya connection nhi bnta hai ek hi bar bnta hai or bar bar 
+use hota hai n number of vendors hsi isko dne k liy hikari like
+
+going to sts suit
+ProjectName connectionPool
+
+chooses spring-data-jdbc
+for database connection
+hum mysql database use krenge jisme table hogi user ki
+usme data dalna hai to connection create krna pdega
+connection bnane k liy 
+
+src/main/resources file me jana hai
+isme application.properties me jake 
+
+3 properties configure krenge
+spring.datasource.url = jdbc:mysql://localhost:3306/databasename;
+spring.datasource.username=rooot
+spring.datasource.password = root
+
+jdbc se ek Jdbc template milega springboot se ye interface hai
+3 property ko use krke datasource bna use 467 hua
+
+File bna DataSource.class
+and jdbcTemplate.class bnegi isme sb methods hai db ki
+
+pacakge com.pool;
+import org.
+
+@SpringBootApplication
+public class connectionPool{
+
+    @Autowired 
+    private JdbcTemplate jdbcTemplate;
+
+    public static void main(String[] args){
+        SpringApplication.run(connectionPool.class,args);
+
+    }
+
+  @Override
+  public void run(String... args) throws Exception{
+    System.out.println("App started");
+
+    //database se data lare hai
+    List<Map<String,Object>> queryForList = jdbcTemplate.queryForList("select * from user");
+
+    queryForList.forEach((item)->{
+        System.out.println("id :" +item.get("id"));
+         System.out.println("name :" +item.get("name"));
+          System.out.println("about :" +item.get("about"));
+           System.out.println("___________");
+    })
+
+    //databse me dalna hai
+    jdbcTemplate.update("insert into user(id,name,about) values
+     (2,'Ankit','web dev')
+    ");
+    System.out.println("data added");
+  }
+
+
+}
+
+WHAT IS JDBCCLIENT ? HOW IT IS DIFFERENCT FROM JDBCtEMPLATE?
+Perform curd Operation JDBCCLIENT
+
+ye spirng 6.1 me add hua hai 
+spring boot 3.2 me accesbility hai iski
+It simplifies jdbc operations jada asan honge read krna and smjhna
+chaining like structure for operations
+like jdbcClient.sql().params().query().list();
+springbbot dono provide krra hai
+
+
+java>models>user
+
+public class User{
+    private int id;
+    private String name;
+    private String about;
+}
+
+
+java>UserService
+
+@Service Annotation
+
+In an application, the business logic resides 
+within the service layer 
+so we use the @Service Annotation to
+ indicate that a class belongs to that layer.
+  It is also a specialization of
+   @Component Annotation like the
+    @Repository Annotation. One most important 
+    thing about the @Service Annotation is it can 
+    be applied only to classes. It is used to mark the class as a service provider. So overall @Service annotation is used with classes that provide some business functionalities. Spring context will autodetect these classes when annotation-based 
+configuration and classpath scanning is used.
+
+
+UserService.java
+
+@Service 
+public class UserService{
+
+//jdbc client dependecy me inclue hai conn
+-centio file same hogi
+    private jdbcClient client;
+
+
+   //constructor injection ham log use kre hai    
+    public UserService(jdbcClient client){
+        this.jdbcClient = client
+    }
+
+    public User saveUser(User user){
+        String query = "insert into user(id,name,about)value(?,?,?)";
+        jdbcClient.sql(query).param(jdbcIndex:1,user.getId())
+                             .param(jdbcIndex:2,user.getName())
+                             .param(jdbcIndex:3,user.getAbout())
+                             .update();
+
+       System.out.println("User added" +update);
+        return user;
+        //ab main class run hogi
+    }
+
+    get all user
+    public List<User> getAllUsers(){
+        return jdbcClient.sql("select * from user").query(User.class).list();
+    }
+     
+     get single user by id
+    public User getUserById(int d)
+    {
+        return jdbcClient.sql("select * from user where id= :id").param();
+    }
+
+      updateuser
+      public void deleteUser(){
+
+      }
+
+}
+
+test>java>
+
+@SpringBootTest
+public class connectionPool{
+
+   
+
+    public static void main(String[] args){
+        SpringApplication.run(connectionPool.class,args);
+
+    }
+
+  @Autowired
+  private UserService userService;
+  @Test
+  public void insertTest(){
+    User user = userService.saveUser(new User(id:12,name:"d",about:"fff"));
+    System.out.println(user.getId()+":" +user.getName())
+  }
+
+   @Test
+   public void allTest(){
+     userService.getAllUsers().forEach(user ->{
+        System.out.println(user.getName());
+     })
+   }
+
+   @Test
+   public void Single(){
+       User userById = userService.getUserById(12);
+       System.out.println(userById.getName());
+   }
+
+
+}
+
+SpringBoot - AutoConfigurations
+
+spring mvc me configuration mannualy hota hai
+1.xml
+2.java
+3.Hybrid
+
+How to configure spring mvc and create simple RestController
+
+
+SIngleton design pattern
+ek bar object bnaya bar bar har chle nya nhi bnana pdega
+ex crud operation in jdbc usse connection ek hi bar bnta hai 
+bar bar chlra hai to vo SIngleton design pattern hai
+
+public class Samosa{
+    object bnane k liy constructor bnana jruri hai
+    singleton k liy constructor private bnana pdega kyuli
+    agar constructor bna to object bar bar bnskta hai isliy 
+    private kredenge constructor taki object ek hi bar bne or bar use ho
+
+    private static Samosa samosa;
+    //private static variable bydefault null hote hai;
+    
+    private Samosa(){
+
+    }
+
+    //lazy way of creating single object
+    public static Samosa getSamosa(){
+        //creating object of this class
+\\syncronized ?? ek sath bhut sare thread chlte hai hai
+t1,t2 etx jbtk t1 k kam khtm nhi hoga t2 ko ghusne n denge
+        if(samosa == null)
+        {
+            synchronized(Samosa.class){
+                if(samosa == null)
+                {
+                    samosa = new Samosa();
+                }
+            }
+        }
+        return samosa;
+    }
+
+
+
+}
+
+//eager way of creating singleton object
+public class Jalebi{
+    
+    Eager way of creating singleton object
+    private static jalebi jalebi = new Jalebi();
+
+    public static Jalebi getJalebi(){
+        return jalebi;
+    }
+
+}
+
+
+
+public class Example{
+    public static void main(String[] args)
+    {
+        Samosa samosa1 = Samosa.getSamosa();
+
+        System.out.println(samosa1.hashCOde());
+
+         Samosa samosa2 = Samosa.getSamosa();
+        
+        System.out.println(samosa2.hashCOde());
+
+        System.out.println(Jalebi.getJalebi().hashCOde());
+
+        System.out.println(Jalebi.getJalebi().hashCOde());
+    }
+}
+
+Prototype Design Pattern 
+
+agar object bna rhe hai class ka or complex logic use hora hai 
+jese databsae jbbc connection file read krne me 
+jada complex hora hai to purana object se nya bnana hai
+ob1 se ob2 ko data copy krenge nya n bnyngge 
+ob1 se ob2 ob1 se ob3
+
+Main.java
+
+public class Main{
+    public static void main(String[] args)
+    {
+       System.out.println(x:"Creating object using Prototype design");
+        
+       --EK BAR OBJECT BNGYA HAI AB USKA CLONE USE KRENGE--
+
+        NetworkConnection networkConnection = new NetworkConnection();
+       networkConnection.setIp(ip:"192.");
+       networkConnection.loadVeryImportantData();
+
+       System.out.println(networkConnection);
+
+
+      WE WANT NEW OBJECT OF NETWORK Connection
+
+      NetworkConnection networkConnection2 = null;
+      try{
+     NetworkConnection  networkConnection2 =  (NetworkConnection)networkConnection.clone();
+       System.out.println(networkConnection2)
+
+
+      }catch (CloneNotSupportedException e){
+        e.printStackTrace();
+      }
+
+
+
+    }
+}
+
+//ISKOCLONEABLE BNANA pdega
+public class NetworkConnection implements Cloneable{
+    private String ip;
+    private String importantData;
+
+    public void setIp(String ip)
+    {
+        this.ip = ip;
+    }
+
+    public String getImportData(){
+        return importantData
+    }
+
+    public void setImportantData(String importantData){
+        this.importantData = importantData
+    }
+    
+    public void loadVeryImportantData(){
+          
+    }
+
+   @Override
+   public String toString(){
+     return this.ip + " : " + this.importantData
+   }
+
+   @Override
+   protected Object clone() throws CloneNotSupportedException{
+     return super.clone();
+   }
+
+}
+
+IMPORTANT ANNOTATIONS 
+qualifier
+
+suppose 2 beans hai apne pas
+example 
+CalculatorService
+iska interface bnaya
+
+public interface CartService{
+
+    void addToCart();
+}
+
+isko serviceclass se implement krenge
+CartServiceimpl1.java
+
+@Component
+public class CartServiceimpl1 implements CartService{
+    @Override
+    public void addTCart(){
+        System.out.println("Adding to cart by cart service 1)
+    }
+}
+@Component
+public class CartServiceimpl2 implements CartService{
+    @Override
+    public void addTCart(){
+        System.out.println("Adding to cart by cart service 2)
+    }
+}
+
+@Component hai to object bnalia direct main class me
+ 
+ 2 alg alg class same bean bna rhi hai to @Qualifier use hoga
+ 2 type ke ek bean hai
+
+ public class category{
+    @Autowired
+    @Qualifier("cart1")
+    private CartService CartService;
+ }
+
+ jb web ki bat hoti hai tb 
+ @Controller 
+ @RestController
+ @RequestMapping
+@RestController -mixture of responsebody & controller
+
+ PageController.java
+
+ @Controller
+@RequestMapping("/home")
+public class PageController{
+
+    @RequestMapping("/page1")
+    @ResponseBody
+    public String home(){
+        System.out.println("home page");
+        return "home";
+    }
+
+      @RestController
+    public String home(){
+        System.out.println("home page");
+        return List.of("h","hl");
+    }
+
+
+
+}
+
+jb bhi backend k application bnta hai 
+web db ko b process krega client jb bhi request krega
+server ko to vo get/post/put/delete http method ka use krega
+
+UserController.java
+
+@RestController
+@RequestMapping("/users")
+
+public class UserController{
+
+    @RequestMapping("/get")
+    public String getUsers(){
+        System.out.println("getting user");
+        return "all users";
+    }
+
+    @PostMapping("/post")
+    {
+
+    }
+
+
+}
+
+package> Repository
+
+jo database se intreact krti hai vo Repository hoti hai 
+
+@Repository
+public class UserRepository{
+    //database logic
+}
+
+@EnableAutoConfiguration -> jitni configuration hai usko autoenable kredeta hai
+apke pom.xml file me starter-web ki dependecy hai 
+based on that dependency hogi use related Autoconfiguration kredega
+
+@EnableWebMvc - not used
+
+@PropertSource -> kbhi khbi khud ki file bnana pdta hai configuration k liy
+ek class bnyhe usem @PropertSource("classpath:myconfig.properties");
+ese usko pta chlega then value se hoga
+
+example 
+mycon.properties
+app.name = MyName
+
+in Mycon new file
+@Component
+public class MyConfigValues{
+    @Value("${app.name}")
+    private String appName;
+}
+
+in main class jha se program run hota hai
+
+public class Main implement runur{
+
+    @Autowired
+   private MyConfigValues values;
+   //component bnya hai to object automatic bnega autowire kia hai 
+   //to vo class k sb ajyga
+
+   public static void main(String[] args)
+   {
+     //non static method direct nhi chlti to runnrer se implement kia
+
+     System.out.println(values.getAppName())
+       
+   }
+
+
+}
+
+@ConditionalOnProperty
+
+DBconfig.java
+@Configuration
+
+
+@ConditionalOnProperty(name="db.active",havingValue="true")
+//agar koi value hai uski prpoerty hai to bean activet hoga
+public class Dbconfig{
+
+     @Bean
+     public DbDataSource DbDataSource(){
+        return new DbDataSource
+     }
+    
+}
+
+Dbsource.java
+
+public class DbDataSource{
+
+
+}
+
+@scope -> bean ka scope define krne k liy use hota hai
+@scope("Prototype")
+@scope("singleton")
+
+JPA ANNOTATIONS FOR databse
+
+pom.xml file spring-boot-starter-data-jdbc lgana hai
+
+application.properties
+
+server.port = 8081;
+spring.datasource.url = jdbc:mysql://localhost:3306/leran
+spring.datasource.username = rooot
+spring.datasource.password=root1234
+db.active = false;
+spring.jpa.hibernate.ddl-auto = update
+
+
+DATABSE Connection
+
+ab databse me table bnana hai 
+
+to entities hi map hogi table k liy
+
+
+entities folder bnega usme product class se map hogi table
+
+entities> Product.java
+ye class databse table se map hogi
+
+@Entity
+public class Product
+{
+    1 column
+    private int productId;
+    private String ShortDescription;
+    private String LongDescription;
+
+    private double price;
+
+   private boolean isLive = false;
+
+
+   //agar ye column nhi bnana hai to Transient lgega
+   @Transient
+   private boolean inStock = true;
+}
+
+
+repositories k ander ek file bnegi jpa k liy isme sare implementaions aygi 
+
+public interface ProductRepository extends JpaRepository<Product,Integer>{
+         //sare product chaiye
+         List<Product> findByName(String name);
+         
+}
+
+//main class
+
+public class Main {
+
+    @Autowired
+    private ProductRepository ProductRepository;   
+
+   public static void main(String[] args)
+   {
+     
+       Product product = new Product();
+       product.setName("Iphone 13");
+       product.setShortDescription("This is very good phone");
+       product.setLongDescription("this is long description of long");
+       product.setLive(true);
+       product.setPrice(85000);
+       this.ProductRepository.save(product);
+       System.out.println("Product saved success")
+   }
+
+
+}
+
+
+
+Mappings ->
+
+jo tables hoti hai database me manlo 2 table hai 
+phli product and category
+
+in product 
+pid t sd lg  column hai 
+
+ab is table ko dusre table se connect krna hai 
+
+catergory
+cid title 
+
+cid of tis table foregin key bnegi product ki
+fir table connect hoga
+
+@OneToOne kiya to category me ek column add hoga productid ka
+ese hi one to many hota hai  and many to one 
+ek category ke ander multiple product and ek product ke ander
+multiple category uske liy many to many use hoga
+
+example
+entities> Product.java
+ye class databse table se map hogi
+
+@Entity
+public class Product
+{
+    1 column
+    private int productId;
+    private String ShortDescription;
+    private String LongDescription;
+
+   
+}
+
+
+entities> Product.java
+ye class databse table se map hogi
+
+@Entity
+public class Category
+{
+    1 column
+    private int productId;
+    private String about;
+    private String title;
+
+    @OneToOne(mapped by = "category")
+    private Product product;
+    
+    public intgetId(){
+        return id;
+    }
+
+}
+
+one to one mapping 
+one to many Mapping
+
+
+
+//practise for API trial
+
+dependecny springboot-starter-web
+dependecy jpa 
+
+pom.xml me dependecy dlegi
+
+
+
+
+
+
+Controller folder>control.java
+
+class control{
+    @RestController
+
+    vo jo intreface hai uska variable yha ayga kyki vo parent 
+    hai us claass ka jisme uski implementation thing
+ 
+   @Autowired
+   /iska object khud bnjyga 
+    private CourseService courseService;
+
+    @GetMapping("/courses")
+    public List<Course> getCourse()
+    {
+        return this.courseService.getCourses()
+    }
+
+    @GetMapping("/course/{courseid})
+    public Course getCourse(@PathVariable String courseId)
+    {
+        return this.courseService.getCourse(Long.parseLong(courseId))
+    }
+
+    @PostMapping("/courses",consumes="application/json")
+    public Course addCourse(@RequestBody Course course)
+    {
+        return this.courseService.addCourse(course)
+    }
+
+     //update course using PUT request
+      @PutMapping("/courses")
+      public Course updateCourse(@RequestBody Course course)
+      {
+         return this.courseService.update(course)
+      }
+
+      //delete the course
+      @DeleteMapping("/courses/{courseId}")
+      public ResponseEnity<HttpsStatus> deleteCourse(@PathVariable String courseId){
+        try{
+            this.courseService.deleteCourse(Long.parseLong(courseId));
+            return new ResponseEnity<>(HttpStatus.OK);
+        }catch (Exception e)
+        {
+            return new ResponseEnity<>(HttpsStatus.INTERNAL_SERVER_ERROR);
+        }
+      }
+
+}
+  
+
+
+entity>
+course.java
+
+@Entity
+public class Course{
+
+ @Id
+  private long id;
+  private String title;
+  private String description;
+
+  public Course(long id,String title,String description){
+    super();
+    this.id = id;
+    this.title = title;
+    this.description = description;
+  }
+
+  public Course(){
+    super();
+
+  }
+
+
+}
+
+
+
+CourseService.java
+
+import java.util.List;
+
+public interface CourseService{
+
+    public List<Course> getCourse();
+    public Course getCourse(long courseId);
+    public Course addCourse(Course);
+    public Course updateCourse(Course course);
+    public void deleteCourse(long parseLong);
+
+}
+
+courseServiceimpl
+@Service
+import java.utl.List;
+
+public class courseServiceimpl implements CourseService{
+
+ // temp list
+ List<Course> list;
+
+ Time to connect with database line no 1191
+
+@Autowired
+ private CourseDao  courseDao;
+
+ public CouserServiceImpl(){
+    list = new ArrayList<>();
+    list.add(new Course(123,"JVM"));
+ }
+
+
+    @Overide
+    public List<Course> getCourse(){
+       //return list;
+
+       return courseDao.getOne(courseId)
+    }
+
+    @Override
+    public Course getCourse(long courseId){
+        Course c = null;
+        for(Course course:list)
+        {
+            if(course.getId() == courseId) 
+            {
+                c = course;
+                break;
+            }  
+        }
+        return c;
+    }
+
+    @Override
+    public Course addCourse(Course course){
+       // list.add(course);
+       courseDao.save(course);
+        return course;
+    }
+
+
+  @Override
+  public Course updateCourse(Course course){
+     //  list.forEach(e->{
+           if(e.getId() == course.getId())
+           {
+              e.setTitle(course.getTitle());
+              e.setDescription(course.getDescription())
+           }
+       });//
+
+       courseDao.save(course);
+       return course;
+  }
+
+      @Override
+      public void deleteCourse(long parseLong)
+      {
+          //list = this.list.stream().filter(e-> e.getId()! = parseLong).collect(Collectors.toList());
+          Course entity = courseDao.getOne(parseLong);
+          courseDao.delete(entity);
+      }
+}
+
+
+
+
+class service implements inter{
+    @overide
+    method ko implement krenge
+
+    list<>course 
+}
+
+
+
+
+
+
+main>Main.java
+@SpringBootApplication
+public class Main{
+
+
+  public static void main(String[] args)
+  {
+          
+  }
+
+}
+spring-boot-starter-data-jpa
+
+
+//database se data lana hai 
+application.properties file me jynge
+server.port = 9090;
+//databse configuration:mysql
+
+spring.datasource.url =jdbc:mysql://localhost:3306/myhiber
+spring.datasource.username=root
+spring.datasource.password=root
+spring.datasource.driver-class-name = com.mysql.jdbc.cj.Driver
+
+#hibernate configuration taki table automatic bne
+spring.jpa.hibernate.ddl-auto=update;
+spring.jpa.show-sql = true
+
+//Doa layer bnana hai ab 
+
+CourseDao.java
+
+//course isliy likha hai hmne couse ki entity bnay hai
+
+public interface CourseDao extends JpaRepository<Course,Long>{
+        ab databse se data ko CourseService.java me dalnge to phle ka
+        data comment krenge
+
+        is interface k object nhi bn skta isliy ab CourseService.java
+        me variable bnaynge
+}
+
+
+mvc / threadpool/ Comparable - comparitable / bean scope
+
+hum restaurent me jaynge wha waiter ko bulaya order diya 
+to waiter cook ke pas jyga to cook ko ye sb bnane ke liy ingredents
+chaiye honge to vo bnake waiter ko bolega ab waiter ko or bhi logo ne order
+diya hogaa usko pta hoga ki konsa customer ne kya order kiya
+
+To hum view hai 
+waiter - controller hai 
+cook - Modal 

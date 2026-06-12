@@ -1,0 +1,206 @@
+Authentication - agar user verified hai to usko access denge 
+Authorization - Giving the user permission to acess a specifi resource or function
+FIlter - A filter is an object that is invoked at the preprocessing and postprocessiong requirements
+servlet  server pe request pauchat ahia 
+
+to filter phle hi check krltea h bich me jese user valide hai y nhi 
+etc 
+
+Create Project Add Security
+
+3 api bna rhe hai fake 
+
+GET /users all the users
+GEt /users/2 reyurn single user with specified index
+POST /users add new user to list
+
+<dependecny>spring-boot-starter-security</dependecny>
+
+ye dalte hi sb chij automatic hojygi form automatic bn jyga
+form based authentication apply hojyga 
+
+intelza ida
+
+pacakge bnana hai main me 
+
+models and controllers
+
+models ke ander User.java
+
+user.java
+
+public class User{
+    String username;
+    String password;
+    String email;
+
+    public User(){
+
+    }
+
+    public User(String username, String password,String email){
+        this.username = username;
+        this.password = password;
+        this.email = email;
+    }
+
+    public String getUsername(){
+        return username
+    }
+
+    public void getUsername(String username){
+        this.username = username;
+    }
+
+   public void setUsername(String username)
+ {
+    this.username = username;
+ }
+   public String getPassword(){
+
+   }
+}
+
+services name ka new package 
+
+UserService.java
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Service
+public class UserService{
+
+    List<User> list = new ArrayList<>();
+      
+      public UserService(){
+        list.add(new User(username:"abc",password:"abc",email:"abc"));
+         list.add(new User(username:"bc",password:"acc",email:"abc@"));
+      }
+
+      //get all users
+      public List<User> getAllUsers(){
+        return this.list;
+      }
+
+      //get single user
+      public User getUser(String username)
+      {
+        return this.list.stream().filter((user)->user.getUsername().equals(username).findAny().orElse(other:null))
+      }
+
+      public User addUser(User user)
+      {
+         this.list.add(user);
+         return user;
+      }
+}
+
+
+controllers
+
+UserController.java
+
+@RequestController
+@RequestMapping("/users")
+public class UserComtroller{
+
+
+@Autowired
+private UserService userService;
+
+    //all users
+    @GetMapping("/{username}")
+  public List<User> getAllUsers(@PathVariable("username") String username)
+  {
+     return this.userService.getAllUsers(username);
+  }
+
+  @PostMapping("/")
+  public User add(@RequestBody User user ){
+    return this.userSerivce.adduser()
+  }
+
+}
+
+//spring-boot-security dependecny dalne ke bd ek login form milega
+
+userrname user
+password password
+Sign in
+
+
+agar logut krdo to logout hojyga
+
+filter object bnayga jisme authentication hoga or vo 
+authenticarion manager ke pass jyga is manager k pas power nhi hai so ye Authentication Provder ko call krta h jo ki diffrent diffrent hai
+
+koi token based krta hai koi username password or koi kuc
+
+Authentication manager ko nhi pta ki konsa suitable hoga so  ye Provoder manager ko call krega
+agar true mila to use authenticstion k liy shi mana jyga PM userDetailsService ko 
+call krega valid authentication provide krega 
+
+
+jwt authentication with spring boot
+<dependency>spring-boot-starter-web</dependecny>
+<dependency>spring-boot-starter-security</dependecny>
+
+controllers
+HomeController.java
+
+@RequestController
+@RequestMapping("./home")
+public class HomeController{
+
+
+   @Autowired
+    private UserService userService;
+
+    @Getmapping("/user")
+    public String getUser(){
+         return userService.getUsers();
+    }
+}
+
+
+user.java
+@Getter
+@NoArgConstructor
+@ALLArgsConstructor
+@ToString
+
+public class User{
+    private String userId;
+    private String name;
+    private String email;
+}
+
+UserService.java
+@Service
+public class UserService{
+    private List<User> store = new ArrayList<>();
+
+    public UserService(){
+       store.add(new User(UUID.raandomUUID().toString(),name:"f",email:"jj"))
+        store.add(new User(UUID.raandomUUID().toString(),name:"f",email:"jj"))
+         store.add(new User(UUID.raandomUUID().toString(),name:"ff",email:"jj"))
+    }
+
+    public List<User> getUsers(){
+        return this.store;
+    }
+}
+
+application.property 
+
+spring.security.user.name=f;
+spring.passowrd =ddd
+
+App.config.java
+
+@Configuration
+public class AppConfig
+{
+    
+}

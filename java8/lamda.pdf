@@ -1,0 +1,1641 @@
+// 1 What is Lambda Expression
+//Lamda is anonymous Function
+//NO NAME
+//NO MODIFIER
+//No RETURN TYpe
+
+//benifits of Lambda
+// reduces the lines of code
+//Sequential and Parrale execution support by passing behaviour as an argument in methods
+//to call APIs Very effectively
+//To Write more Redable,Maintainable,and Concise code
+
+public int sum(int a,int b)
+{
+    return (a+b)
+}
+//into lamda
+(int a,int b)=>{
+    return (a+b)
+}
+
+//IMPORTANT RULES OF LAMBDA
+//If the body of lamba expression contain 
+//only one expression then curly braces are optional
+//java compiler also inter the type of variable passed in arguments,hence type is optional
+
+public int getLength(String str)
+{
+    return str.length();
+}
+//into lamda 
+(str)=> str.length();
+
+//Functional Interface
+//IF the interface contains only one abstract metjods then it is 
+//Functional Interface 
+//ex Runnable,Callable,Comparable etc
+//to call lambda we require functional interface
+//Lambda is used to implement functional interface in very simple and sort manner
+//@ Lamda expression ko use krne k liy functional interface bnate hai
+
+//Learn lambda 
+//packaeg bnana hai phle 
+//Main.java
+
+package work;
+
+public class Main{
+    public static void main(String[] args)
+    {
+        MyInter i = new MyInter(){
+           @Override
+           public void sayHello(){
+             System.out.println("this is first anonymous class")
+           }
+        };
+       i.sayHello();
+
+       MyInter i2 = new MyInter(){
+        @Override
+           public void sayHello(){
+             System.out.println("this is first anonymous class")
+           }
+        };
+       i2.sayHello();
+       }
+
+       //using our interface with the help of lambda
+       MyInter i = ()=>{
+        System.out.println("This is first time i am using lambda")
+       };
+       i.sayHello();
+       
+      //using our interface with the help of lambda
+       SumInter sumInter = (int a, int b) =>{
+         return a + b;
+       };
+
+       System.out.println(sumInter.sum(a:2,b:6))
+    }
+}
+
+//new file Myinterface.java
+//@FunctionalInterface nya 
+public interface MyInter{
+    public abstract void sayHello();
+    
+}
+
+
+//MyInterImpl.java
+package work;
+
+public class MyInterImpl implements MyInter{
+    @Override
+    public void sayHello(){
+        System.out.println("I am saying myinter")
+    }
+}
+
+//new file SumInter.java
+package work;
+public interface SumInter{
+    int sum(int a,int b)//
+    //y normal metod hai to isme automatic public abstract add hojuga
+}
+//Runnable.java
+@FunctionalInterface
+public interface Runnable{
+    public abstract void run()
+}
+
+//ThreadDemo.java
+public class ThreadDemo{
+    public static void main(String[] args )throws Exception
+    {
+        Runnable thread1=()=>{
+            //this is the body of the thread;
+            for(int i=1;i<=10;i++)
+                System.out.println("value of i is " + i);
+
+             try  {
+                Thread.sleep() 
+            } catch (InterruptedException e){
+                e.printStackTrace();
+            }
+        }
+
+        Runnable thread2 = ()=>{
+             for(int i=1;i<=10;i++)
+                System.out.println("value of i is " + i);
+
+             try  {
+                Thread.sleep() 
+            } catch (InterruptedException e){
+                e.printStackTrace();
+            } 
+        }
+    }
+};
+Thread t = new Thread(thread1);
+t.setName("John");
+t.start();
+
+
+Thread t2 = new Thread(thread2);
+t2.setName("John");
+t2.start();
+
+
+
+//event handling using lambda 
+//ActionListener.java
+pacakge java.awt.event;
+import java.util.EventListener;
+
+
+public interface ActionListener extends EventListener{
+    public void actionPerformed(ActionEvent e);
+    
+}
+
+//lamda fucnctional interface me use hoga
+//2 method k liy lambda use nhi hoga
+//vha anomous class use hogi
+
+//MyWindow.java 
+package work;
+
+import javax.swing.*;
+
+public class MyWIndow{
+    public static void main(String[] args)
+    {
+        JFrame frame = new JFrame(title:"My Window");
+        frame.setSize(width:400,height:400);
+        frame.setLayout(new FlowLayout());
+        //create button and jframe
+        
+        JButton button = new JButton(text:"Click ME !!");
+        //with anonomus class
+        button.addActionListener(new ActionListener(){
+            @Override
+            public void actionPerformed(ActionEvent e)
+            {
+                    System.out.println("Button Click");
+                    JOptionPane.showMessageDialog(parentComponent:message"")
+            }
+
+            //using lamda
+            button.addActionListener(e -> {
+                  System.out.println("Button Click");
+                    JOptionPane.showMessageDialog(parentComponent:message"")
+            })
+             //2 ya 2 se jada method k liy anonomus class use hogi
+            button.addMouseMotionListener(new MouseMotionListener(){
+                @Override
+                public void mouseDragged(MouseEvent e)
+                {
+
+                }
+
+                @Override
+                public void mouseMoved(MouseEvent e)
+                {
+
+                }
+            })
+
+        })
+        frame.add(button);
+
+
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setVisible(true);
+    }
+}
+
+
+
+
+//MouseMotionListner.java
+public interface MouseMotionListner extends EventListener{
+    public void mouseDragged(MouseEvent e);
+    public void mouseMoved(MouseEvent e);
+    //yha 2 method use hui hai ye functional interface nhi hai
+    //to lamda work nhi hoga ye ek hi method ko overide krskta hai
+}
+
+
+
+
+
+
+//STREAM API
+//java.8 ye java.9 ya use uppr k version use krte hai 
+//to iska use hoga ye bhut imp topic hai
+
+//Introduction to Stream Api
+//java code without stream vs stream api
+//How to create the object of Stream and processing data.
+//filter and map methods with example
+//Other important methods and operations suc as
+//Collect(), sorted(), min(), forEach(),toArrays(),and Stream.of().
+
+
+//These streams are related to Collection Framework/(Group of objects).
+//These streams are very different from io stream, io streams are 
+//are the sequence of data
+//These streams was introduced in java 1.8version
+//perform bulk operations and process the objects of collection
+//reduced the code length
+
+
+
+//java 1.8 k uppr k use krna hai
+//intelezeIdea download kro 
+//java use kro java 14 choose kro
+
+//nya project bnana hai 
+//new package bnana hai
+//work package me file bnaynge StreamMain.java
+
+//StreamMain.java
+
+package work;
+public class StreamMain1{
+    public static void main(String[] args)
+    {
+        //Create and filter all even numbers from list
+        //ye ek method hai jo list create krta hai
+        //no of ways to create list
+          List<Integer> list1 = List.of(2,4,50,21,22,67);
+          List<Integer> list2 = new ArrayList<>();
+          list2.add(12);
+          List<Integer> list3 = Arrays.asList(23,567,12,677);
+          //hum list 1 pe kam kre hai ab
+          //list 1 se hum even no nikal ke nye list bna rhe hai
+          //without stream
+          List<Integer> listEven = new ArrayList<>();
+          for(Integer i : list1)
+          {
+             if(i%2 ==0)
+             {
+                 listEven.add(i)
+             }
+          }
+          System.out.println(list1);
+
+          //isko stream api se krna hai ab
+          Stream<Integer> stream = list1.stream();
+          List<Integer> newList = stream.filter(i->i%2 == 0).collect(Collectors.toList)
+          System.out.println(newList);
+
+          //another stream way isko ek line me krdiya
+
+          List<Integer> newList = list1.stream().filter(i-> i%2).collect(Collectors.toList);
+           System.out.println(newList);
+
+           //odd no nikalna hai
+           List<Integer> newList1 =  list1.stream().filter(i -> i>10).collect(Collectors.toList());
+           System.out.println(newList1);
+    }
+}
+
+//Stream.java
+//packgae java.util.stream; ke ander package hai 
+
+//How to create Stream Object
+//stream ek interface hai uska object nhi bna skte but 
+//object get krskte hai
+//collection ke sath array p bhu stream object operation krskte hai
+
+package work;
+public class StreamObject{
+    public static void main(String[] args)
+    {
+          //methods to get stream object
+          public static<T> Stream<> empty(){return StreamSupport.stream(Spliterators.<T>emptySpl)};
+          public static<T> Stream<T> of(T t){return StreamSupport.stream(new Streams.StreamBuilder) };
+          public static<T> Stream<T> ofNullable(T t){
+            return t == null ? Stream.empty()
+                            : StreamSupport.stream(new Streams.StreamBuilderImpl<>(t), parrallel:false)
+
+                Stream<Object> emptyStream = Stream.empty();
+                emptyStream.forEach(e ->{
+                    System.out.println(e);
+                });
+                String names[] = {"Durgesh","Uttam","Ankit","Divya"};
+                //iska object bnao
+                Stream<String> stream1 = Stream.of(names);
+                stream1.forEach(e -> {
+                    System.out.println(e);
+                });
+
+                //3 way
+                Stream<Object> streamBuilder = Stream.builder().build();
+
+                //2
+                IntStream stream = Arrays.stream(new int[]{2,4,65,3,564});
+
+                //
+                Stream stream = (Stream) Arrays.stream(new int[]{2,4,65,3,564});
+                stream.forEach(e -> {
+                    System.out.println(e);
+                })
+               
+               IntStream stream = Arrays.stream(new int[]{2,4,65,3,564});
+               stream.forEach(e->{
+                System.out.println(e);
+               });
+
+               //5 list ka object 
+               List<Integer> list2 = new ArrayList<>();
+               list2.add(12);
+               list2.add(34);
+
+               Stream<Integer> stream2 = list2.stream();
+               stream2.forEach(e -> {
+                  System.out.println(e);
+               })
+
+
+          }
+    }
+}
+
+//Stream Operations Important Stream methods
+
+
+
+Methods.java 
+
+package work;
+
+public class Methods{
+    public static void main(String[] args)
+    {
+          //filter(Predicate) ye predicate krta hai 
+          //ye ek interface hai predicate true hoga to value filter hoga
+
+      //map each element pe operation perform krega
+        
+        List<String> names = List.of("Aman","Ankit","Abhinav","Durgesh");
+        List<String> newNames =   names.stream().filter(e->e.startsWith("A")).collect(Collectors.toList())
+          System.out.println(newNames);
+
+          List<Integer> numbers = List.of(23,4,2,5,7,4);
+          List<Integer> newNumbers = numbers.stream().map(i -> i*i).collect(Collectors.toList);
+          System.out.println(newNumbers);
+
+          names.stream().forEach(
+            e->{
+                System.out.println(e);
+            }
+          );
+          
+          newNames.stream().forEach(System.out::println);
+
+          //number sort
+          numbers.stream().sorted.forEach(System.out::println);
+
+          //number min 
+          numbers.stream().min((x,y)-> x.compareTo(y)).get();
+          System.out.println("min" +integer);
+           number.stream().max((x,y)-> x.compareTo(y)).get();
+           System.out.println("Max" + integer1);
+
+    }
+}
+
+
+//What is Method Reference in java 8
+
+//Method refrences are a special type of lambda expressions
+//They're often used to create simple lambda expression by referencing
+//existing methods.
+//each time when you are using lambda expression to just referring a 
+//method, you can replace your lambda expression with method reference
+
+//types of method refernces
+//Static methods
+//Instance methods of particular objects
+//Constructor
+
+
+//new project src - new pacakge
+//main class
+
+//RefDemo.java
+package ref;
+
+public class RefDemo{
+    public static void main(String[] args)
+    {
+        System.out.println("Laerning Method refrences..");
+
+        //provide the implementation of workInter
+        //static metjod ko refer kiya
+        //classname::methodName
+        WorkInter workInter = Stuff::doSuff;
+
+        workInter.doTask();
+
+        //Static refrence
+        Runnable runnable = Stuff::threadTask;
+
+        Thread d = new Thread(runnable);
+        d.start();
+      
+       //non static ko use krne k iy object  chaiye 
+       Stuff ob = new Stuff();
+        Runnable runnable1 = ob::printNumber;
+
+        Thread d1 = new Thread(runnable1);
+        d1.start();
+    }
+}
+
+//Stuff.java 
+//isme method hai 
+pacakge ref;
+public class Stuff{
+    public static void doStuff(){
+        System.out.println("I am doing task")
+    }
+ public static void threadTask()
+ {
+    for(int i =1; i <= 10; i++)
+    {
+         System.out.println(i*2);
+         try{
+            Thread.sleep(millis: 1000)
+         }
+         catch(InterruptedException e){
+           e.printStackTrace();
+         }
+    }
+ }
+ //y static nhi hai
+ public static void printNumber()
+ {
+    for(int i =1; i <= 10; i++)
+    {
+         System.out.println(i*2);
+         try{
+            Thread.sleep(millis: 1000)
+         }
+         catch(InterruptedException e){
+           e.printStackTrace();
+         }
+    }
+ }
+
+}
+
+//workInter.java
+package ref;
+
+@FunctionalInterface
+public interface WorkInter{
+    public void doTask();
+}
+
+//new package 
+//cors > student.java
+Student.java
+
+package ref.cons;
+
+public class Student{
+    //constructor
+public Student(){
+    System.out.println("Creating object of student class");
+}
+
+
+
+    public void display(){
+        System.out.println("I AM Student");
+    }
+}
+
+
+
+
+pacakge ref.cons;
+
+public class ConsMain{
+    public static void main(String[] args)
+    {
+        //phle y 533 k line chli
+        System.out.println("Learning Constructor Reference");
+        //student k object return kiya 535 lambda k help se
+        Provider provider = ()->{
+            //536 constructor run hua
+            return new Student();
+        };
+       //another way constructor refrence
+       Provider provider = Student::new;
+     
+       //provider .getStudent() se  line 535-537 line chli
+       //fir student display hoga
+        Student student = provider.getStudent();
+           student.display();
+        
+    }
+}
+
+//Provider.java
+package ref.cons;
+
+@FunctionalInterface
+public interface Provider{
+    public Student getStudent()
+}
+
+
+//StreamMain.java
+package ref;
+import java.util.List;
+
+public class StreamMain{
+    public static void main(String[] args)
+    {
+        List<Integer> integers = List.of(14,12352,5625,367356);
+        System.out.println(integers);
+
+        integers.stream().forEach(e->{
+            System.out.println(e);
+        })
+    }
+}
+
+//OptionalExample.java
+package ref;
+//ye optional class kb use krni hai ye sikte hai
+//null pointer exception ko handle krne k liy use hota hai
+//kitni function kitni method kitte bar null pointer exception handle kren k liu
+//option class avoid krskti hai iske pas accah way hai 
+//bs 1-2 bar khi kam nhi hogi ye if else ko replace krti hai
+//ye ek dbba hai jisme value bhi rkh skta hai nhi b rkhskta hai
+//isme bhut imp function hote hai boiler plate ko bhi hta deta hai
+//jeneric type dena pdega 
+
+
+
+import java.util.Optional;
+
+public class OptionalExample{
+    public static void main(String[] args)
+    {
+         String str = "java ";
+         if(str == null)
+         {
+            System.out.println("this is null object")
+         }else{
+            System.out.println(str.length());
+         }
+
+         //using optional
+
+         Optional<String> optional = Optional.ofNullable(str);
+         System.out.println(optional.isPresent());
+          System.out.println(optional.get());
+           System.out.println(optional.orElse(other:"no value is this object"));
+    }
+}
+
+//generic
+
+//Demo.java
+import java.util.*;
+
+public class Demo{
+    public class Demo{
+        public static void main(String[] args)
+        {
+             //isme jo type hai usme string object hi add hoga 619 
+             //isme string hi add hoga
+            List<String> list = new ArrayList<>();
+            list.add(e:"LCWD");
+            List anotherList = new ArrayList();
+            anotherList.add(e:"LCWD");
+
+            System.out.println(list);
+            System.out.println(anotherList);
+        }
+    }
+}
+
+
+
+Box.java
+public class Box{
+    // object class is top most parent class of all java class
+    Object container;
+    public Box(Object container){
+        this.container = container;
+    }
+    public Object getValue(){
+        this.container = container;
+    }
+}
+
+//Example.java
+public class Example{
+   Box box = new Box(container:"45");
+   
+}
+
+
+
+
+//In Java 8, a functional interface is an interface that contains exactly one abstract method. This concept is fundamental to Java's support for lambda expressions and method references, as they rely on functional interfaces for implementation.
+
+Definition of a Functional Interface
+A functional interface may have multiple default or static methods but must have only one abstract method.
+The @FunctionalInterface annotation can be used to indicate that the interface is meant to be a functional interface. This annotation is optional but helps to catch errors at compile time if the interface does not meet the functional interface requirements.
+
+
+
+In Java 8, a functional interface is an interface that contains exactly one abstract method. This concept is fundamental to Java's support for lambda expressions and method references, as they rely on functional interfaces for implementation.
+
+Definition of a Functional Interface
+A functional interface may have multiple default or static methods but must have only one abstract method.
+The @FunctionalInterface annotation can be used to indicate that the interface is meant to be a functional interface. This annotation is optional but helps to catch errors at compile time if the interface does not meet the functional interface requirements.
+
+What is an Exception in Java?
+In Java, an exception is an event that occurs during the execution of a program, disrupting its normal flow. Exceptions are typically caused by logical errors or unexpected situations, such as dividing by zero, accessing an invalid index in an array, or trying to open a file that doesn't exist.
+
+Types of Exceptions
+Checked Exceptions:
+
+Exceptions that are checked at compile time.
+The programmer is required to handle these exceptions using try-catch or by declaring them with the throws keyword.
+Examples:
+IOException
+SQLException
+FileNotFoundException
+Unchecked Exceptions:
+
+Exceptions that occur at runtime and are not checked at compile time.
+These are typically caused by programming errors, like accessing a null object.
+Examples:
+ArithmeticException
+NullPointerException
+ArrayIndexOutOfBoundsException
+Error:
+
+Serious problems that the application cannot recover from.
+Examples:
+OutOfMemoryError
+StackOverflowError
+What is Exception Handling?
+Exception handling in Java refers to the process of managing runtime errors, ensuring the program's normal flow isn't disrupted. It allows you to respond to exceptions gracefully rather than letting the program crash.
+
+Key Components of Exception Handling in Java
+try block: Code that might throw an exception is placed inside a try block.
+catch block: Handles the exception thrown by the try block.
+finally block: Contains code that is always executed, regardless of whether an exception was thrown or not.
+throw keyword: Used to explicitly throw an exception.
+throws keyword: Declares the exceptions that a method can throw.
+
+
+
+What is the Optional Class in Java?
+The Optional class in Java is a container object introduced in Java 8. It is used to represent a value that may or may not be present. 
+The primary purpose of Optional is to help avoid null pointer exceptions (NPE) by
+ explicitly handling cases where a value might be absent, instead of relying on null.
+
+Key Characteristics of the Optional Class
+Optional Value: Can hold either a non-null value or no value at all (empty).
+Avoids Null Checks: Provides methods to handle null safely, reducing the need for manual null checks.
+Immutability: Once created, the value inside an Optional object cannot be changed.
+Definition
+The Optional class is part of the java.util package and is defined as:
+
+java
+Copy code
+public final class Optional<T> {
+    // T is the type of the value held by this Optional
+}
+Key Methods in the Optional Class
+Creating an Optional Object:
+
+Optional.of(value): Creates an Optional for a non-null value.
+Optional.empty(): Creates an empty Optional.
+Optional.ofNullable(value): Creates an Optional that can hold a null or non-null value.
+Checking for Presence:
+
+isPresent(): Returns true if a value is present, otherwise false.
+isEmpty(): Returns true if no value is present (introduced in Java 11).
+Accessing the Value:
+
+get(): Returns the value if present; throws NoSuchElementException if empty.
+orElse(value): Returns the value if present; otherwise, returns the default value.
+orElseGet(Supplier): Returns the value if present; otherwise, invokes a supplier function to compute a value.
+orElseThrow(Supplier): Returns the value if present; otherwise, throws an exception provided by the supplier.
+Transforming or Filtering:
+
+map(Function): Applies a function to the value if present and returns an Optional with the result.
+flatMap(Function): Similar to map, but avoids nested Optional results.
+filter(Predicate): Returns the same Optional if the value matches the predicate; otherwise, returns an empty Optional.
+
+
+Method	Description
+filter(Predicate)	Filters elements based on a condition.
+map(Function)	Transforms each element to another value.
+flatMap(Function)	Flattens nested collections or streams.
+sorted()	Sorts the elements in natural order.
+distinct()	Removes duplicate elements.
+limit(long n)	Limits the number of elements in the stream.
+skip(long n)	Skips the first n elements.
+
+
+
+public class Main {
+    public static void main(String[] args) {
+        // Lambda expression to print "Hello"
+        // Greet greeter = () -> System.out.println("Hello!");
+
+        // // Calling the greet method
+        // greeter.sayHello();
+       
+          Summable sum = (a, b) -> a + b;
+        int result = sum.add(2,6);
+        System.out.println(result);
+    }
+
+    // Functional interface with a single abstract method
+    @FunctionalInterface
+    interface Greet {
+        // void sayHello();
+        int add(int a, int b);
+    }
+}
+ class Main {
+    public static void main(String[] args) {
+        // Lambda expression for summing two numbers
+        Summable sum = (a, b) -> a + b;
+
+        // Example usage
+        int result = sum.add(10, 20);
+        System.out.println("The sum is: " + result);
+    }
+
+    // Functional interface for the lambda
+    @FunctionalInterface
+    interface Summable {
+        int add(int a, int b);
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        System.out.println("Try programiz.pro");
+        
+      
+          Adder adder = (a, b) -> a + b;
+
+        // Example usage
+        int result = adder.add(15, 25);
+        System.out.println("The sum is: " + result);
+    }
+    
+    @FunctionalInterface
+    interface Adder{
+        int add(int a,int b);
+        
+    }
+    
+    
+    
+    
+}
+
+// 1 What is Lambda Expression
+//Lamda is anonymous Function
+//NO NAME
+//NO MODIFIER
+//No RETURN TYpe
+
+//benifits of Lambda
+// reduces the lines of code
+//Sequential and Parrale execution support by passing behaviour as an argument in methods
+//to call APIs Very effectively
+//To Write more Redable,Maintainable,and Concise code
+
+public int sum(int a,int b)
+{
+    return (a+b)
+}
+//into lamda
+(int a,int b)=>{
+    return (a+b)
+}
+
+//IMPORTANT RULES OF LAMBDA
+//If the body of lamba expression contain 
+//only one expression then curly braces are optional
+//java compiler also inter the type of variable passed in arguments,hence type is optional
+
+public int getLength(String str)
+{
+    return str.length();
+}
+//into lamda 
+(str)=> str.length();
+
+//Functional Interface
+//IF the interface contains only one abstract metjods then it is 
+//Functional Interface 
+//ex Runnable,Callable,Comparable etc
+//to call lambda we require functional interface
+//Lambda is used to implement functional interface in very simple and sort manner
+//@ Lamda expression ko use krne k liy functional interface bnate hai
+
+//Learn lambda 
+//packaeg bnana hai phle 
+//Main.java
+
+package work;
+
+public class Main{
+    public static void main(String[] args)
+    {
+        MyInter i = new MyInter(){
+           @Override
+           public void sayHello(){
+             System.out.println("this is first anonymous class")
+           }
+        };
+       i.sayHello();
+
+       MyInter i2 = new MyInter(){
+        @Override
+           public void sayHello(){
+             System.out.println("this is first anonymous class")
+           }
+        };
+       i2.sayHello();
+       }
+
+       //using our interface with the help of lambda
+       MyInter i = ()=>{
+        System.out.println("This is first time i am using lambda")
+       };
+       i.sayHello();
+       
+      //using our interface with the help of lambda
+       SumInter sumInter = (int a, int b) =>{
+         return a + b;
+       };
+
+       System.out.println(sumInter.sum(a:2,b:6))
+    }
+}
+
+//new file Myinterface.java
+//@FunctionalInterface nya 
+public interface MyInter{
+    public abstract void sayHello();
+    
+}
+
+
+//MyInterImpl.java
+package work;
+
+public class MyInterImpl implements MyInter{
+    @Override
+    public void sayHello(){
+        System.out.println("I am saying myinter")
+    }
+}
+
+//new file SumInter.java
+package work;
+public interface SumInter{
+    int sum(int a,int b)//
+    //y normal metod hai to isme automatic public abstract add hojuga
+}
+//Runnable.java
+@FunctionalInterface
+public interface Runnable{
+    public abstract void run()
+}
+
+//ThreadDemo.java
+public class ThreadDemo{
+    public static void main(String[] args )throws Exception
+    {
+        Runnable thread1=()=>{
+            //this is the body of the thread;
+            for(int i=1;i<=10;i++)
+                System.out.println("value of i is " + i);
+
+             try  {
+                Thread.sleep() 
+            } catch (InterruptedException e){
+                e.printStackTrace();
+            }
+        }
+
+        Runnable thread2 = ()=>{
+             for(int i=1;i<=10;i++)
+                System.out.println("value of i is " + i);
+
+             try  {
+                Thread.sleep() 
+            } catch (InterruptedException e){
+                e.printStackTrace();
+            } 
+        }
+    }
+};
+Thread t = new Thread(thread1);
+t.setName("John");
+t.start();
+
+
+Thread t2 = new Thread(thread2);
+t2.setName("John");
+t2.start();
+
+
+
+//event handling using lambda 
+//ActionListener.java
+pacakge java.awt.event;
+import java.util.EventListener;
+
+
+public interface ActionListener extends EventListener{
+    public void actionPerformed(ActionEvent e);
+    
+}
+
+//lamda fucnctional interface me use hoga
+//2 method k liy lambda use nhi hoga
+//vha anomous class use hogi
+
+//MyWindow.java 
+package work;
+
+import javax.swing.*;
+
+public class MyWIndow{
+    public static void main(String[] args)
+    {
+        JFrame frame = new JFrame(title:"My Window");
+        frame.setSize(width:400,height:400);
+        frame.setLayout(new FlowLayout());
+        //create button and jframe
+        
+        JButton button = new JButton(text:"Click ME !!");
+        //with anonomus class
+        button.addActionListener(new ActionListener(){
+            @Override
+            public void actionPerformed(ActionEvent e)
+            {
+                    System.out.println("Button Click");
+                    JOptionPane.showMessageDialog(parentComponent:message"")
+            }
+
+            //using lamda
+            button.addActionListener(e -> {
+                  System.out.println("Button Click");
+                    JOptionPane.showMessageDialog(parentComponent:message"")
+            })
+             //2 ya 2 se jada method k liy anonomus class use hogi
+            button.addMouseMotionListener(new MouseMotionListener(){
+                @Override
+                public void mouseDragged(MouseEvent e)
+                {
+
+                }
+
+                @Override
+                public void mouseMoved(MouseEvent e)
+                {
+
+                }
+            })
+
+        })
+        frame.add(button);
+
+
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setVisible(true);
+    }
+}
+
+
+
+
+//MouseMotionListner.java
+public interface MouseMotionListner extends EventListener{
+    public void mouseDragged(MouseEvent e);
+    public void mouseMoved(MouseEvent e);
+    //yha 2 method use hui hai ye functional interface nhi hai
+    //to lamda work nhi hoga ye ek hi method ko overide krskta hai
+}
+
+
+
+
+
+
+//STREAM API
+//java.8 ye java.9 ya use uppr k version use krte hai 
+//to iska use hoga ye bhut imp topic hai
+
+//Introduction to Stream Api
+//java code without stream vs stream api
+//How to create the object of Stream and processing data.
+//filter and map methods with example
+//Other important methods and operations suc as
+//Collect(), sorted(), min(), forEach(),toArrays(),and Stream.of().
+
+
+//These streams are related to Collection Framework/(Group of objects).
+//These streams are very different from io stream, io streams are 
+//are the sequence of data
+//These streams was introduced in java 1.8version
+//perform bulk operations and process the objects of collection
+//reduced the code length
+
+
+
+//java 1.8 k uppr k use krna hai
+//intelezeIdea download kro 
+//java use kro java 14 choose kro
+
+//nya project bnana hai 
+//new package bnana hai
+//work package me file bnaynge StreamMain.java
+
+//StreamMain.java
+
+package work;
+public class StreamMain1{
+    public static void main(String[] args)
+    {
+        //Create and filter all even numbers from list
+        //ye ek method hai jo list create krta hai
+        //no of ways to create list
+          List<Integer> list1 = List.of(2,4,50,21,22,67);
+          List<Integer> list2 = new ArrayList<>();
+          list2.add(12);
+          List<Integer> list3 = Arrays.asList(23,567,12,677);
+          //hum list 1 pe kam kre hai ab
+          //list 1 se hum even no nikal ke nye list bna rhe hai
+          //without stream
+          List<Integer> listEven = new ArrayList<>();
+          for(Integer i : list1)
+          {
+             if(i%2 ==0)
+             {
+                 listEven.add(i)
+             }
+          }
+          System.out.println(list1);
+
+          //isko stream api se krna hai ab
+          Stream<Integer> stream = list1.stream();
+          List<Integer> newList = stream.filter(i->i%2 == 0).collect(Collectors.toList)
+          System.out.println(newList);
+
+          //another stream way isko ek line me krdiya
+
+          List<Integer> newList = list1.stream().filter(i-> i%2).collect(Collectors.toList);
+           System.out.println(newList);
+
+           //odd no nikalna hai
+           List<Integer> newList1 =  list1.stream().filter(i -> i>10).collect(Collectors.toList());
+           System.out.println(newList1);
+    }
+}
+
+//Stream.java
+//packgae java.util.stream; ke ander package hai 
+
+//How to create Stream Object
+//stream ek interface hai uska object nhi bna skte but 
+//object get krskte hai
+//collection ke sath array p bhu stream object operation krskte hai
+
+package work;
+public class StreamObject{
+    public static void main(String[] args)
+    {
+          //methods to get stream object
+          public static<T> Stream<> empty(){return StreamSupport.stream(Spliterators.<T>emptySpl)};
+          public static<T> Stream<T> of(T t){return StreamSupport.stream(new Streams.StreamBuilder) };
+          public static<T> Stream<T> ofNullable(T t){
+            return t == null ? Stream.empty()
+                            : StreamSupport.stream(new Streams.StreamBuilderImpl<>(t), parrallel:false)
+
+                Stream<Object> emptyStream = Stream.empty();
+                emptyStream.forEach(e ->{
+                    System.out.println(e);
+                });
+                String names[] = {"Durgesh","Uttam","Ankit","Divya"};
+                //iska object bnao
+                Stream<String> stream1 = Stream.of(names);
+                stream1.forEach(e -> {
+                    System.out.println(e);
+                });
+
+                //3 way
+                Stream<Object> streamBuilder = Stream.builder().build();
+
+                //2
+                IntStream stream = Arrays.stream(new int[]{2,4,65,3,564});
+
+                //
+                Stream stream = (Stream) Arrays.stream(new int[]{2,4,65,3,564});
+                stream.forEach(e -> {
+                    System.out.println(e);
+                })
+               
+               IntStream stream = Arrays.stream(new int[]{2,4,65,3,564});
+               stream.forEach(e->{
+                System.out.println(e);
+               });
+
+               //5 list ka object 
+               List<Integer> list2 = new ArrayList<>();
+               list2.add(12);
+               list2.add(34);
+
+               Stream<Integer> stream2 = list2.stream();
+               stream2.forEach(e -> {
+                  System.out.println(e);
+               })
+
+
+          }
+    }
+}
+
+//Stream Operations Important Stream methods
+
+
+
+Methods.java 
+
+package work;
+
+public class Methods{
+    public static void main(String[] args)
+    {
+          //filter(Predicate) ye predicate krta hai 
+          //ye ek interface hai predicate true hoga to value filter hoga
+
+      //map each element pe operation perform krega
+        
+        List<String> names = List.of("Aman","Ankit","Abhinav","Durgesh");
+        List<String> newNames =   names.stream().filter(e->e.startsWith("A")).collect(Collectors.toList())
+          System.out.println(newNames);
+
+          List<Integer> numbers = List.of(23,4,2,5,7,4);
+          List<Integer> newNumbers = numbers.stream().map(i -> i*i).collect(Collectors.toList);
+          System.out.println(newNumbers);
+
+          names.stream().forEach(
+            e->{
+                System.out.println(e);
+            }
+          );
+          
+          newNames.stream().forEach(System.out::println);
+
+          //number sort
+          numbers.stream().sorted.forEach(System.out::println);
+
+          //number min 
+          numbers.stream().min((x,y)-> x.compareTo(y)).get();
+          System.out.println("min" +integer);
+           number.stream().max((x,y)-> x.compareTo(y)).get();
+           System.out.println("Max" + integer1);
+
+    }
+}
+
+
+//What is Method Reference in java 8
+
+//Method refrences are a special type of lambda expressions
+//They're often used to create simple lambda expression by referencing
+//existing methods.
+//each time when you are using lambda expression to just referring a 
+//method, you can replace your lambda expression with method reference
+
+//types of method refernces
+//Static methods
+//Instance methods of particular objects
+//Constructor
+
+
+//new project src - new pacakge
+//main class
+
+//RefDemo.java
+package ref;
+
+public class RefDemo{
+    public static void main(String[] args)
+    {
+        System.out.println("Laerning Method refrences..");
+
+        //provide the implementation of workInter
+        //static metjod ko refer kiya
+        //classname::methodName
+        WorkInter workInter = Stuff::doSuff;
+
+        workInter.doTask();
+
+        //Static refrence
+        Runnable runnable = Stuff::threadTask;
+
+        Thread d = new Thread(runnable);
+        d.start();
+      
+       //non static ko use krne k iy object  chaiye 
+       Stuff ob = new Stuff();
+        Runnable runnable1 = ob::printNumber;
+
+        Thread d1 = new Thread(runnable1);
+        d1.start();
+    }
+}
+
+//Stuff.java 
+//isme method hai 
+pacakge ref;
+public class Stuff{
+    public static void doStuff(){
+        System.out.println("I am doing task")
+    }
+ public static void threadTask()
+ {
+    for(int i =1; i <= 10; i++)
+    {
+         System.out.println(i*2);
+         try{
+            Thread.sleep(millis: 1000)
+         }
+         catch(InterruptedException e){
+           e.printStackTrace();
+         }
+    }
+ }
+ //y static nhi hai
+ public static void printNumber()
+ {
+    for(int i =1; i <= 10; i++)
+    {
+         System.out.println(i*2);
+         try{
+            Thread.sleep(millis: 1000)
+         }
+         catch(InterruptedException e){
+           e.printStackTrace();
+         }
+    }
+ }
+
+}
+
+//workInter.java
+package ref;
+
+@FunctionalInterface
+public interface WorkInter{
+    public void doTask();
+}
+
+//new package 
+//cors > student.java
+Student.java
+
+package ref.cons;
+
+public class Student{
+    //constructor
+public Student(){
+    System.out.println("Creating object of student class");
+}
+
+
+
+    public void display(){
+        System.out.println("I AM Student");
+    }
+}
+
+
+
+
+pacakge ref.cons;
+
+public class ConsMain{
+    public static void main(String[] args)
+    {
+        //phle y 533 k line chli
+        System.out.println("Learning Constructor Reference");
+        //student k object return kiya 535 lambda k help se
+        Provider provider = ()->{
+            //536 constructor run hua
+            return new Student();
+        };
+       //another way constructor refrence
+       Provider provider = Student::new;
+     
+       //provider .getStudent() se  line 535-537 line chli
+       //fir student display hoga
+        Student student = provider.getStudent();
+           student.display();
+        
+    }
+}
+
+//Provider.java
+package ref.cons;
+
+@FunctionalInterface
+public interface Provider{
+    public Student getStudent()
+}
+
+
+//StreamMain.java
+package ref;
+import java.util.List;
+
+public class StreamMain{
+    public static void main(String[] args)
+    {
+        List<Integer> integers = List.of(14,12352,5625,367356);
+        System.out.println(integers);
+
+        integers.stream().forEach(e->{
+            System.out.println(e);
+        })
+    }
+}
+
+//OptionalExample.java
+package ref;
+//ye optional class kb use krni hai ye sikte hai
+//null pointer exception ko handle krne k liy use hota hai
+//kitni function kitni method kitte bar null pointer exception handle kren k liu
+//option class avoid krskti hai iske pas accah way hai 
+//bs 1-2 bar khi kam nhi hogi ye if else ko replace krti hai
+//ye ek dbba hai jisme value bhi rkh skta hai nhi b rkhskta hai
+//isme bhut imp function hote hai boiler plate ko bhi hta deta hai
+//jeneric type dena pdega 
+
+
+
+import java.util.Optional;
+
+public class OptionalExample{
+    public static void main(String[] args)
+    {
+         String str = "java ";
+         if(str == null)
+         {
+            System.out.println("this is null object")
+         }else{
+            System.out.println(str.length());
+         }
+
+         //using optional
+
+         Optional<String> optional = Optional.ofNullable(str);
+         System.out.println(optional.isPresent());
+          System.out.println(optional.get());
+           System.out.println(optional.orElse(other:"no value is this object"));
+    }
+}
+
+//generic
+
+//Demo.java
+import java.util.*;
+
+public class Demo{
+    public class Demo{
+        public static void main(String[] args)
+        {
+             //isme jo type hai usme string object hi add hoga 619 
+             //isme string hi add hoga
+            List<String> list = new ArrayList<>();
+            list.add(e:"LCWD");
+            List anotherList = new ArrayList();
+            anotherList.add(e:"LCWD");
+
+            System.out.println(list);
+            System.out.println(anotherList);
+        }
+    }
+}
+
+
+
+Box.java
+public class Box{
+    // object class is top most parent class of all java class
+    Object container;
+    public Box(Object container){
+        this.container = container;
+    }
+    public Object getValue(){
+        this.container = container;
+    }
+}
+
+//Example.java
+public class Example{
+   Box box = new Box(container:"45");
+   
+}
+
+
+
+
+//In Java 8, a functional interface is an interface that contains exactly one abstract method. This concept is fundamental to Java's support for lambda expressions and method references, as they rely on functional interfaces for implementation.
+
+Definition of a Functional Interface
+A functional interface may have multiple default or static methods but must have only one abstract method.
+The @FunctionalInterface annotation can be used to indicate that the interface is meant to be a functional interface. This annotation is optional but helps to catch errors at compile time if the interface does not meet the functional interface requirements.
+
+
+
+In Java 8, a functional interface is an interface that contains exactly one abstract method. This concept is fundamental to Java's support for lambda expressions and method references, as they rely on functional interfaces for implementation.
+
+Definition of a Functional Interface
+A functional interface may have multiple default or static methods but must have only one abstract method.
+The @FunctionalInterface annotation can be used to indicate that the interface is meant to be a functional interface. This annotation is optional but helps to catch errors at compile time if the interface does not meet the functional interface requirements.
+
+What is an Exception in Java?
+In Java, an exception is an event that occurs during the execution of a program, disrupting its normal flow. Exceptions are typically caused by logical errors or unexpected situations, such as dividing by zero, accessing an invalid index in an array, or trying to open a file that doesn't exist.
+
+Types of Exceptions
+Checked Exceptions:
+
+Exceptions that are checked at compile time.
+The programmer is required to handle these exceptions using try-catch or by declaring them with the throws keyword.
+Examples:
+IOException
+SQLException
+FileNotFoundException
+Unchecked Exceptions:
+
+Exceptions that occur at runtime and are not checked at compile time.
+These are typically caused by programming errors, like accessing a null object.
+Examples:
+ArithmeticException
+NullPointerException
+ArrayIndexOutOfBoundsException
+Error:
+
+Serious problems that the application cannot recover from.
+Examples:
+OutOfMemoryError
+StackOverflowError
+What is Exception Handling?
+Exception handling in Java refers to the process of managing runtime errors, ensuring the program's normal flow isn't disrupted. It allows you to respond to exceptions gracefully rather than letting the program crash.
+
+Key Components of Exception Handling in Java
+try block: Code that might throw an exception is placed inside a try block.
+catch block: Handles the exception thrown by the try block.
+finally block: Contains code that is always executed, regardless of whether an exception was thrown or not.
+throw keyword: Used to explicitly throw an exception.
+throws keyword: Declares the exceptions that a method can throw.
+
+
+
+What is the Optional Class in Java?
+The Optional class in Java is a container object introduced in Java 8. It is used to represent a value that may or may not be present. 
+The primary purpose of Optional is to help avoid null pointer exceptions (NPE) by
+ explicitly handling cases where a value might be absent, instead of relying on null.
+
+Key Characteristics of the Optional Class
+Optional Value: Can hold either a non-null value or no value at all (empty).
+Avoids Null Checks: Provides methods to handle null safely, reducing the need for manual null checks.
+Immutability: Once created, the value inside an Optional object cannot be changed.
+Definition
+The Optional class is part of the java.util package and is defined as:
+
+java
+Copy code
+public final class Optional<T> {
+    // T is the type of the value held by this Optional
+}
+Key Methods in the Optional Class
+Creating an Optional Object:
+
+Optional.of(value): Creates an Optional for a non-null value.
+Optional.empty(): Creates an empty Optional.
+Optional.ofNullable(value): Creates an Optional that can hold a null or non-null value.
+Checking for Presence:
+
+isPresent(): Returns true if a value is present, otherwise false.
+isEmpty(): Returns true if no value is present (introduced in Java 11).
+Accessing the Value:
+
+get(): Returns the value if present; throws NoSuchElementException if empty.
+orElse(value): Returns the value if present; otherwise, returns the default value.
+orElseGet(Supplier): Returns the value if present; otherwise, invokes a supplier function to compute a value.
+orElseThrow(Supplier): Returns the value if present; otherwise, throws an exception provided by the supplier.
+Transforming or Filtering:
+
+map(Function): Applies a function to the value if present and returns an Optional with the result.
+flatMap(Function): Similar to map, but avoids nested Optional results.
+filter(Predicate): Returns the same Optional if the value matches the predicate; otherwise, returns an empty Optional.
+
+
+Method	Description
+filter(Predicate)	Filters elements based on a condition.
+map(Function)	Transforms each element to another value.
+flatMap(Function)	Flattens nested collections or streams.
+sorted()	Sorts the elements in natural order.
+distinct()	Removes duplicate elements.
+limit(long n)	Limits the number of elements in the stream.
+skip(long n)	Skips the first n elements.
+
+
+
+public class Main {
+    public static void main(String[] args) {
+        // Lambda expression to print "Hello"
+        // Greet greeter = () -> System.out.println("Hello!");
+
+        // // Calling the greet method
+        // greeter.sayHello();
+       
+          Summable sum = (a, b) -> a + b;
+        int result = sum.add(2,6);
+        System.out.println(result);
+    }
+
+    // Functional interface with a single abstract method
+    @FunctionalInterface
+    interface Greet {
+        // void sayHello();
+        int add(int a, int b);
+    }
+}
+ class Main {
+    public static void main(String[] args) {
+        // Lambda expression for summing two numbers
+        Summable sum = (a, b) -> a + b;
+
+        // Example usage
+        int result = sum.add(10, 20);
+        System.out.println("The sum is: " + result);
+    }
+
+    // Functional interface for the lambda
+    @FunctionalInterface
+    interface Summable {
+        int add(int a, int b);
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        System.out.println("Try programiz.pro");
+        
+      
+          Adder adder = (a, b) -> a + b;
+
+        // Example usage
+        int result = adder.add(15, 25);
+        System.out.println("The sum is: " + result);
+    }
+    
+    @FunctionalInterface
+    interface Adder{
+        int add(int a,int b);
+        
+    }
+    
+    
+    
+    
+}
+
+ Intermediate Operations :
+
+map(), filter(), distinct(), sorted(), limit(), skip()
+
+Terminal Operations :
+
+forEach(), toArray(), reduce(), collect(), min(), max(), count(), anyMatch(), allMatch(), noneMatch(), findFirst(), findAny()

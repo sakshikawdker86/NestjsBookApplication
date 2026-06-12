@@ -1,0 +1,57 @@
+Master JUNIT Testing
+
+Testing specific units of code independently
+
+agar ek ek method ek ke bd ek test hori hai
+to unit testing hai 
+agar y sb sath me test hora hai to Integration testing hai
+Advantage of unit testing
+Find bugs early
+Easy to fix bugs
+Reduce the cost and time
+
+
+Class CalculatorService{
+    Add()
+    {
+
+    }
+
+    Product(){
+
+    }
+}
+
+How to be perform unit Testing
+JUNIT - most popular framework for unit testing
+2 imp version 
+JUNIT-4
+JUNIT-5
+
+Then what is Mockito
+Its mocking framework
+
+Lets start with unit testing
+
+pom.xml 
+
+add dependency 
+spring-boot-starter-data-jpa
+this dependency is storing some data
+
+spring-boot-starter-test 
+this dependency is for testing 
+
+
+idea>main>src>main>java>comdemo>controllers>PersonController
+
+@RestController
+public class PersonController{
+    @Autowired
+    private PersonService personService;
+
+    @GetMapping("/persons")
+    public ResponseEntity<?>getAllPerson(){
+        return ResponseEntity.ok(this.personService.getAllPerson());
+    }
+}
